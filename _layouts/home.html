@@ -86,7 +86,7 @@ layout: default
 <section id="clinical-data" class="bg-base-200/50 pb-section-bottom pt-section-top">
   <div class="mx-auto w-full max-w-7xl px-6 lg:px-0">
     {% if page.clinical_data.subheadline %}
-      <p class="font-mono text-base uppercase tracking-section text-secondary">
+      <p class="font-mono text-base uppercase tracking-section text-eyebrow">
         {{ page.clinical_data.subheadline | escape }}
       </p>
     {% endif %}
@@ -99,8 +99,9 @@ layout: default
       </p>
     {% endif %}
     <div class="mt-12 grid border-l border-t border-base-300 md:grid-cols-2 shadow-card">
-      {% for dataset in page.clinical_data.datasets %}
-        {% include dataset-card.html dataset=dataset index=forloop.index %}
+      {% for dataset_key in page.clinical_data.datasets %}
+        {% assign dataset = site.data.datasets[dataset_key] %}
+        {% include dataset-card.html dataset=dataset index=forloop.index license=site.data.datasets.license %}
       {% endfor %}
     </div>
     {% if page.clinical_data.license %}
@@ -124,20 +125,23 @@ layout: default
     {% endif %}
     
     {% if page.clinical_data.model %}
+      {% assign model = page.clinical_data.model %}
+      {% assign model_data = site.data.datasets[model.dataset] %}
       <article class="mt-12 grid border border-base-300 bg-base-100 md:grid-cols-[520px_1fr] shadow-card">
-        <!-- Remove this notice when the model is available -->
-        <div class="bg-blue-50 border-l border-l-4 border-blue-800 text-blue-800 col-span-full m-4 mb-0 p-4">
-          Coming in December 2026
-        </div>
+        {% if model_data.coming_soon %}
+          <div class="bg-blue-50 border-l border-l-4 border-blue-800 text-blue-800 col-span-full m-4 mb-0 p-4">
+            {{ model_data.coming_soon | escape }}
+          </div>
+        {% endif %}
         <div class="p-6 md:py-9">
-          <p class="font-mono text-sm uppercase tracking-ui text-primary">
-            {{ page.clinical_data.model.subheadline | escape }}
+          <p class="font-mono text-sm uppercase tracking-ui text-eyebrow">
+            {% if model.number %}{{ model.number }} – {% endif %}{{ model_data.category | escape }}
           </p>
           <h3 class="mt-2.5 text-lg font-bold text-heading">
-            {{ page.clinical_data.model.headline | escape }}
+            {{ model_data.title | escape }}
           </h3>
           <p class="mt-2.5 text-base leading-normal text-heading">
-            {{ page.clinical_data.model.text | escape }}
+            {{ model_data.text | escape }}
           </p>
           {% if page.clinical_data.model.button %}
             <a class="btn btn-primary mt-5 rounded-none text-primary-content" href="{{ page.clinical_data.model.button.url }}"{% if page.clinical_data.model.button.new_tab %} target="_blank" rel="noopener"{% endif %}>
@@ -147,14 +151,33 @@ layout: default
           {% endif %}
         </div>
         <dl class="p-6 md:py-9">
-          {% for detail in page.clinical_data.model.details %}
+          {% for detail in model_data.details %}
             <div class="flex min-h-11.5 items-center justify-between gap-5 border-b border-base-300 py-3 text-sm leading-normal">
-              <dt class="uppercase tracking-ui text-base-content">{{ detail.label | escape }}</dt>
+              <dt class="uppercase tracking-ui text-base-content">
+                {{ detail.label | escape }}
+                {% if detail.note %}<span class="text-xs normal-case text-eyebrow">({{ detail.note | escape }})</span>{% endif %}
+              </dt>
               <dd class="flex items-center gap-x-3 max-w-2/3 font-mono text-right text-copy-strong">{{ detail.value }}</dd>
             </div>
           {% endfor %}
+          {% assign license = site.data.datasets.license %}
+          {% if license %}
+            <div class="flex min-h-11.5 items-center justify-between gap-5 border-b border-base-300 py-3 text-sm leading-normal">
+              <dt class="uppercase tracking-ui text-base-content">License</dt>
+              <dd class="max-w-2/3 font-mono text-right text-copy-strong">
+                <a href="{{ license.url }}" target="_blank" rel="noopener">{{ license.label | escape }}</a>
+              </dd>
+            </div>
+          {% endif %}
         </dl>
       </article>
+      {% if page.clinical_data.model.download %}
+        <div class="flex justify-end bg-neutral p-4 shadow-card">
+          <a class="btn btn-primary rounded-none text-primary-content" href="{{ page.clinical_data.model.download.url }}">
+            {{ page.clinical_data.model.download.label | escape }}
+          </a>
+        </div>
+      {% endif %}
     {% endif %}
   </div>
 </section>
@@ -164,7 +187,7 @@ layout: default
     <div class="grid gap-15 lg:grid-cols-[807px_400px] lg:items-center">
       <div>
         {% if page.testbed.subheadline %}
-          <p class="font-mono text-base uppercase tracking-section text-secondary">
+          <p class="font-mono text-base uppercase tracking-section text-eyebrow">
             {{ page.testbed.subheadline | escape }}
           </p>
         {% endif %}
@@ -205,7 +228,7 @@ layout: default
     >
       {% for phase in page.testbed.phases %}
         <article class="border-b border-r border-base-300 bg-base-100 px-6 py-9">
-          <p class="font-mono text-sm uppercase tracking-ui text-primary">{{ phase.number | escape }}</p>
+          <p class="font-mono text-sm uppercase tracking-ui text-eyebrow">{{ phase.number | escape }}</p>
           <h3 class="mt-2.5 text-lg font-bold text-heading">{{ phase.title | escape }}</h3>
           <ul class="mt-6 border-t border-base-300 text-sm leading-normal text-base-content">
             {% for item in phase.items %}
@@ -223,7 +246,7 @@ layout: default
       <div class="mt-6 border-t border-base-300">
         {% for platform in page.testbed.platforms %}
           <div class="grid gap-2 border-b border-base-300 py-3 text-sm md:grid-cols-[1fr_1.5fr]">
-            <a class="text-primary underline" href="{{ platform.url }}" {% if platform.new_tab %}target="_blank" rel="noopener"{% endif %}>{{ platform.name | escape }}</a>
+            <a class="link link-secondary" href="{{ platform.url }}" {% if platform.new_tab %}target="_blank" rel="noopener"{% endif %}>{{ platform.name | escape }}</a>
             <span class="text-right text-base-content">{{ platform.text | escape }}</span>
           </div>
         {% endfor %}
@@ -235,7 +258,7 @@ layout: default
 <section id="documentation" class="bg-base-100 pb-section-bottom pt-section-top">
   <div class="mx-auto w-full max-w-7xl px-6 lg:px-0">
     {% if page.documentation.subheadline %}
-      <p class="font-mono text-base uppercase tracking-section text-secondary">
+      <p class="font-mono text-base uppercase tracking-section text-eyebrow">
         {{ page.documentation.subheadline | escape }}
       </p>
     {% endif %}
@@ -248,7 +271,7 @@ layout: default
     <div class="mt-12 grid border-l border-t border-base-300 shadow-card md:grid-cols-3">
       {% for item in page.documentation.items %}
         <article class="flex min-h-88.5 flex-col border-b border-r border-base-300 bg-base-100 px-6 py-9">
-          <p class="font-mono text-sm uppercase tracking-ui text-primary">
+          <p class="font-mono text-sm uppercase tracking-ui text-eyebrow">
             {{ item.category | escape }}
           </p>
           <h3 class="mt-2.5 text-lg font-bold text-heading">{{ item.title | escape }}</h3>
@@ -262,7 +285,7 @@ layout: default
                 {{ button.label | escape }}
               </a>
             {% endfor %}
-            <p class="text-secondary font-bold">{{ item.coming_soon | escape }}</p>
+            <p class="font-bold text-copy-strong">{{ item.coming_soon | escape }}</p>
           </div>
         </article>
       {% endfor %}
@@ -275,7 +298,7 @@ layout: default
     <div class="grid gap-12 lg:grid-cols-[373px_1fr] lg:gap-24 lg:items-start">
       <div>
         {% if page.team.subheadline %}
-          <p class="font-mono text-base uppercase tracking-section text-secondary">
+          <p class="font-mono text-base uppercase tracking-section text-eyebrow">
             {{ page.team.subheadline | escape }}
           </p>
         {% endif %}
@@ -291,7 +314,7 @@ layout: default
           <article class="grid bg-base-100 shadow-card md:grid-cols-[235px_1fr_1fr]">
             <h3 class="p-6 text-2xl font-bold leading-normal text-heading">{{ group.name | escape }}</h3>
             <div class="p-6">
-              <h4 class="text-primary-bright">{{ group.lead_type | escape }}</h4>
+              <h4 class="font-medium text-eyebrow">{{ group.lead_type | escape }}</h4>
               <p>{{ group.lead_institution | escape }}</p>
             </div>
             <ul class="p-6 text-base list-disc text-base-content">
@@ -318,7 +341,7 @@ layout: default
     {% endif %}
     {% if page.team.acknowledgements %}
       <div class="grid gap-6 pb-section-bottom pt-7.5 md:grid-cols-[318px_1fr]">
-        <h3 class="px-6 py-8 text-2xl font-bold text-primary-dark">
+        <h3 class="px-6 py-8 text-2xl font-bold text-heading">
           {{ page.team.acknowledgements.headline | escape }}
         </h3>
         <p class="py-8 text-base leading-normal tracking-ui text-copy-strong">

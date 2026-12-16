@@ -23,60 +23,26 @@ clinical_data:
   headline: Clinical data for stroke intervention research and development
   text: >-
     The TAIR database includes vascular imaging data that represents the critical imaging modalities essential for neurovascular procedures. These modalities are used to visualize the vascular anatomy, identify pathology, and guide procedures. These targeted datasets support workflows connected with the TAIR testbed, and also support community-wide clinical and diagnostic research. A flexible permissive license allows use in academic, government, and commercial applications.
+  # Dataset descriptions live in _data/datasets.yml
   datasets:
-    - category: CTA / MRA
-      title: CTA & MRA imaging
-      url: /clinical-data/
-      text: >-
-        A large-scale multi-center compilation of Computed Tomography Angiography (CTA) and Magnetic Resonance Angiography (MRA). All data were collected as part of routine critical care. Prior to release, all data were rigorously de-identified through removal of PHI from the image metadata. Defacing algorithms were applied to remove potentially identifying facial structures.
-      details:
-        - label: Current release (11.3.2026)
-          value: 500 studies
-        - label: Final release (12.30.2027)
-          value: 2,000 studies
-        - label: Format
-          value: NIfTI
-        - label: License
-          value: Creative Commons Attribution 4.0 International (CC BY 4.0)
-    - category: Fluoroscopy
-      title: X-Ray Fluoroscopy Video
-      text: >-
-        Videos of X-ray fluoroscopy procedures collected from a multi-center study during interventional procedures. Fluoroscopic videos are paired with CTA/MRA imaging from the CTA/MRA database for multi-modality research and development use cases. Prior to release, all data were rigorously de-identified through removal of PHI from the image metadata. Algorithms were applied to remove potentially identifying facial structures and burned in text.
-      details:
-        - label: Current release (11.3.2026)
-          value: 150 datasets
-        - label: Final release (12.30.2027)
-          value: 1,250 datasets
-        - label: Format
-          value: MP4
-        - label: License
-          value: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    - cta_mra
+    - fluoroscopy
   download:
     label: Download the data
-    url: "clinical-data/" # Must not start with a slash (handled in the html structure)
+    url: "clinical-data/#clinical-dataset" # Must not start with a slash (handled in the html structure)
     icon: ri-download-line
   model:
-    subheadline: 03 – Anatomical Models
-    headline: Segmented, centerlined, and annotated models, as well as Statistical Shape Model (SSM) models
-    text: >-
-      This database includes 100 segmented, centerlined, and annotated CTA/MRA datasets, 50 annotated video fluoroscopy datasets, and 100 models generated from population statistics and shape-modeling techniques.
+    # Dataset description lives in _data/datasets.yml
+    dataset: derivative
+    number: "03"
     # button:
     #  label: View on GitLab
     #  url: "https://gitlab.kitware.com/tair/data-annotations#"
     #  icon: ri-gitlab-fill
     #  new_tab: true
-    details:
-      - label: Release
-        value: 100 models + 1 population SSM <a href="#" class="btn btn-primary btn-xs btn-disabled text-gray-500">Download models</a>
-        disabled: true
-      - label: Geometry
-        value: 2,000 models + multi-parameter SSMs
-      - label: Formats
-        value: VTK · NIfTI · OpenUSD · JSON graphs
-      - label: Derivatives
-        value: Meshes, centerlines, SSM coefficients
-      - label: License
-        value: Creative Commons Attribution 4.0 International License (CC BY 4.0)
+    download:
+      label: Download the data
+      url: "clinical-data/#derivative-dataset" # Must not start with a slash (handled in the html structure)
 
 # ==================================================
 # TESTBED SIMULATOR
