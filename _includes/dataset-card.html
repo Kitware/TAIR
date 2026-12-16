@@ -1,13 +1,13 @@
 {% assign dataset = include.dataset %}
 
-<article class="flex flex-col border-b border-r border-base-300 bg-base-100 px-6 py-9">
+<article class="flex flex-col{% unless include.plain %} border-b border-r border-base-300 bg-base-100 px-6 py-9{% endunless %}">
   {% if dataset.coming_soon %}
   <!-- Remove this notice when the model is available -->
   <div class="bg-blue-50 border-l border-l-4 border-blue-800 text-blue-800 col-span-full mb-8 p-4">
     Coming in December 2026
   </div>
   {% endif %}
-  {% if dataset.category %}
+  {% if dataset.category and include.hide_category != true %}
     <p class="font-mono text-sm uppercase tracking-ui text-primary">
       {% if include.index %}0{{ include.index }} – {% endif %}{{ dataset.category | escape }}
     </p>
@@ -53,6 +53,14 @@
           </dd>
         </div>
       {% endfor %}
+      {% if include.license %}
+        <div class="flex min-h-11.5 flex-col justify-between gap-1 border-b border-base-300 py-3 text-sm leading-normal sm:flex-row sm:items-center sm:gap-5">
+          <dt class="uppercase tracking-ui text-base-content">License</dt>
+          <dd class="font-mono text-copy-strong sm:max-w-2/3 sm:text-right">
+            <a href="{{ include.license.url }}" target="_blank" rel="noopener">{{ include.license.label | escape }}</a>
+          </dd>
+        </div>
+      {% endif %}
     </dl>
   {% endif %}
 </article>
