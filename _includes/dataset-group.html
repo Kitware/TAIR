@@ -1,0 +1,115 @@
+{% assign group = include.group %}
+{% assign terms = include.terms %}
+{% assign group_id = group.id | default: "dataset" %}
+  <section id="{{ group_id }}" class="scroll-mt-6 border border-base-300 bg-base-100 shadow-card" aria-labelledby="{{ group_id }}-title">
+    <h2 id="{{ group_id }}-title" class="bg-base-200/60 px-6 py-6 text-xl font-medium text-copy-strong">
+      {{ group.title | escape }}
+    </h2>
+
+    {% for component_key in group.components %}
+      {% assign component = site.data.datasets[component_key] %}
+      <div class="border-t border-base-300 px-6 py-9">
+        {% if group.components.size > 1 %}
+          {% include dataset-card.html dataset=component index=forloop.index plain=true %}
+        {% else %}
+          {% include dataset-card.html dataset=component plain=true hide_category=true %}
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    {% if group.download or group.resources %}
+      <div class="grid border-t border-base-300 bg-base-200/60 md:grid-cols-2">
+        {% if group.download %}
+          <div class="border-b border-base-300 px-6 py-9 md:border-b-0 md:border-r">
+            <h3 class="text-base font-medium uppercase text-base-content">Download the data</h3>
+            <a
+              class="btn btn-primary mt-4 w-full justify-start rounded-none text-primary-content items-center"
+              href="{{ group.download.url }}"
+              rel="nofollow"
+            >
+              {% if group.download.icon %}
+                <i class="{{ group.download.icon }} text-lg" aria-hidden="true"></i>
+              {% endif %}
+              <span class="flex flex-grow items-center justify-between">
+                <span>{{ group.download.label }}</span>
+                <span class="text-xs opacity-70">{{ group.download.info }}</span>
+              </span>
+            </a>
+            {% if terms %}
+              <p class="mt-2 text-xs text-base-content/70">
+                By downloading, you agree to the <a href="#{{ terms.id | default: 'terms-of-use' }}">{{ terms.title | default: "Terms of use" | escape }}</a>.
+              </p>
+            {% endif %}
+
+            {% if group.advanced %}
+              <h4 class="mt-6 text-sm font-semibold text-copy-strong">{{ group.advanced.title | default: "Download via the command line" | escape }}</h4>
+              <ol class="mt-2 list-decimal space-y-1 pl-6 text-sm">
+                {% for step in group.advanced.steps %}
+                  <li>{{ step.text }}</li>
+                {% endfor %}
+              </ol>
+              <div class="group relative mt-3 border border-white/35 bg-ink-950">
+                <button
+                  class="hidden group-hover:block btn btn-ghost btn-sm absolute inset-y-1 right-1 z-10 rounded-none text-white hover:bg-white/10 backdrop-blur-xs"
+                  type="button"
+                  data-copy-button
+                  data-copy-success="Copied!"
+                  aria-label="Copy command"
+                >
+                  <i class="ri-file-copy-line text-lg" data-copy-icon aria-hidden="true"></i>
+                  <span data-copy-label>
+                    Copy
+                  </span>
+                </button>
+
+                <pre class="overflow-x-auto p-3 pr-28 font-mono text-xs leading-normal text-white/80"><code data-copy-source>{{- group.advanced.command | escape -}}</code></pre>
+              </div>
+              <small class="mt-2 block text-xs">{{ group.advanced.note }}</small>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if group.resources %}
+          <div class="px-6 py-9">
+            <h3 class="text-base font-medium uppercase text-base-content">Resources</h3>
+            <ul class="mt-4 divide-y divide-base-300 border-y border-base-300">
+              {% for resource in group.resources %}
+                <li>
+                  <a
+                    class="group/resource flex items-start gap-3 py-4 no-underline hover:bg-base-100"
+                    href="{{ resource.url | relative_url }}"
+                    {% if resource.download %}download="{{ resource.download }}"{% endif %}
+                  >
+                    {% if resource.icon %}
+                      <i class="{{ resource.icon }} mt-0.5 text-xl text-secondary" aria-hidden="true"></i>
+                    {% endif %}
+                    <span class="flex-grow">
+                      <span class="flex items-center justify-between gap-2 font-semibold text-secondary group-hover/resource:underline">
+                        {{ resource.label | escape }}
+                        {% if resource.info %}<span class="text-xs font-normal text-base-content/60">{{ resource.info | escape }}</span>{% endif %}
+                      </span>
+                      {% if resource.description %}
+                        <span class="mt-1 block text-sm text-base-content">{{ resource.description | escape }}</span>
+                      {% endif %}
+                    </span>
+                    <i class="{% if resource.download %}ri-download-line{% else %}ri-arrow-right-line{% endif %} mt-0.5 text-lg text-base-content/60" aria-hidden="true"></i>
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if group.citation %}
+      <div class="border-t border-base-300 px-6 py-9">
+        <h3 class="text-base font-medium uppercase text-base-content">
+          {{ group.citation.label | default: "Cite the dataset" | escape }}
+        </h3>
+        <div class="mt-6">
+          {% include citation-code.html citation=group.citation %}
+        </div>
+      </div>
+    {% endif %}
+  </section>
