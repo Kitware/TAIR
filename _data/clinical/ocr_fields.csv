@@ -1,0 +1,27 @@
+Field,Type,Units/values,Description
+frame,Integer,"14-column (0 blank)  Frame index
+12-column (0 blank)  Frame index",Zero-based frame index within the masked video. Indexes are contiguous and unique in each sidecar.
+frame_type,String,"14-column (0 blank)  Roadmap (unsubtracted native fluoroscopy frames), Unlabeled, WC2, WC22, WC23 (actual roadmap fluoro frames), WC35, WC5, WC50 (digital subtraction angiography (DSA) frames
+12-column (0 blank)  Roadmap, Unlabeled, WC50","Frame classification (inferred). Code meanings require project confirmation. Low or uncommon WC values (e.g. WC2, WC5) may be OCR misreads. Each class is also saved as its own video file."
+relative_time,String/blank,"14-column (430,175 blank)  #:##:##, ##:##:##
+12-column (104,432 blank)  #:##:##","Relative timing value (inferred). Time components, units, and zero reference require confirmation."
+time_known,Boolean (0/1),"14-column (0 blank)  0, 1
+12-column (0 blank)  0, 1","Whether relative_time is available for the frame. 1 = yes, 0 = no."
+time_origin_uncertain,Boolean (0/1),"14-column (0 blank)  0, 1
+12-column (0 blank)  0, 1","Whether the timing origin was uncertain (an unreadable clock appeared before the first readable time).  If 1, relative_time values in the case may be too small by a constant offset. 1 = yes, 0 = no."
+BottomLeft_1,String/blank,"14-column (239,243 blank)
+12-column (102,455 blank)",OCR text from line 1 (top) of the lower-left overlay. Field-of-view size in cm (inferred).
+BottomLeft_2,String/blank,"14-column (241,007 blank)
+12-column (102,495 blank)",OCR text from line 2 of the lower-left overlay. Imaging plane (e.g. A or B) (inferred).
+BottomLeft_3,String/blank,"14-column (251,077 blank)
+12-column (102,455 blank)",OCR text from line 3 (bottom) of the lower-left overlay. C-arm angulation (inferred)
+BottomRight_1,String/blank,"14-column (239,191 blank)
+12-column (102,455 blank)","OCR text from line 1 (top) of the lower-right overlay. Edge enhancement, e.g. EE50% (inferred)."
+BottomRight_2,String/blank,"14-column (244,191 blank)
+12-column (102,455 blank)","OCR text from line 2 of the lower-right overlay. Dynamic density optimization, e.g. DDO 40% (inferred)."
+BottomRight_3,String/blank,"14-column (2,698,912 blank)
+12-column (102,455 blank)","OCR text from line 3 of the lower-right overlay. DSA frames: subtraction setting, e.g. VC12.50%/CC100.00% (inferred). Roadmap frames: usually blank. Exact meaning requires confirmation."
+BottomRight_4,String/blank,"14-column (2,287,883 blank)
+12-column (102,454 blank)","OCR text from line 4 of the lower-right overlay (inferred). DSA frames: CLEARmatch, motion correction label (inferred). Roadmap frames: blank or a number."
+BottomRight_5,String/blank,"14-column (239,243 blank)","OCR text from line 5 of the lower-right overlay (inferred). WB #### (meaning requires confirmation). Roadmap frames: window center, WC #### (inferred). 14-column files only."
+BottomRight_6,String/blank,"14-column (239,204 blank)","OCR text from line 6 of the lower-right overlay (inferred). DSA frames: window center, WC ## (inferred). Roadmap frames: window width, WW #### (inferred). 14-column files only."

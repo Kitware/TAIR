@@ -1,0 +1,36 @@
+---
+layout: default
+---
+<div class="content-links">
+<section class="bg-ink-950 text-white">
+  <div class="mx-auto w-full max-w-7xl px-6 py-16 lg:px-0 lg:py-20">
+    {% if page.back %}
+      <a class="inline-flex items-center gap-1 text-sm text-white/70 no-underline hover:text-white" href="{{ page.back.url | relative_url }}">
+        <i class="ri-arrow-left-line" aria-hidden="true"></i>
+        {{ page.back.label | escape }}
+      </a>
+    {% endif %}
+    {% if page.subheadline %}
+      <p class="mt-6 font-mono text-sm uppercase tracking-section text-accent">
+        {{ page.subheadline | escape }}
+      </p>
+    {% endif %}
+    <h1 class="mt-4 max-w-data-heading text-4xl font-bold leading-normal text-white">
+      {{ page.headline | default: page.title | escape }}
+    </h1>
+    {% if page.intro %}
+      <p class="mt-5 max-w-data-copy text-lg leading-normal text-white/70">
+        {{ page.intro | escape }}
+      </p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="bg-base-200 py-12 lg:py-20">
+  <div class="mx-auto w-full max-w-7xl px-6 lg:px-0">
+    <article class="prose max-w-none border border-base-300 bg-base-100 px-6 py-9 shadow-card lg:px-12 prose-headings:text-heading prose-table:text-sm prose-code:before:content-none prose-code:after:content-none">
+      {{ content }}
+    </article>
+  </div>
+</section>
+</div>
