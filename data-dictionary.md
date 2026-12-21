@@ -81,21 +81,23 @@ Only patients with manifest differences
 
 <script>
   (function () {
-    var controls = document.querySelector('[data-table-filter="patient-coverage"]');
-    var table = document.getElementById("patient-coverage");
+    const controls = document.querySelector('[data-table-filter="patient-coverage"]');
+    const table = document.getElementById("patient-coverage");
     if (!controls || !table) return;
-    var text = controls.querySelector("[data-filter-text]");
-    var diffOnly = controls.querySelector("[data-filter-differences]");
-    var count = controls.querySelector("[data-filter-count]");
-    var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+    const text = controls.querySelector("[data-filter-text]");
+    const diffOnly = controls.querySelector("[data-filter-differences]");
+    const count = controls.querySelector("[data-filter-count]");
+    const rows = Array.from(table.tBodies[0].rows);
     function update() {
-      var query = text.value.trim().toLowerCase();
-      var shown = 0;
+      const query = text.value.trim().toLowerCase();
+      let shown = 0;
       rows.forEach(function (row) {
-        var cells = row.cells;
-        var matchesText = !query || row.textContent.toLowerCase().indexOf(query) !== -1;
-        var hasDiff = cells[cells.length - 1].textContent.trim() !== "";
-        var visible = matchesText && (!diffOnly.checked || hasDiff);
+        const cells = row.cells;
+        const matchesText = !query || [0, 7].some(function (i) {
+          return cells[i].textContent.toLowerCase().includes(query);
+        });
+        const hasDiff = cells[cells.length - 1].textContent.trim() !== "";
+        const visible = matchesText && (!diffOnly.checked || hasDiff);
         row.hidden = !visible;
         if (visible) shown++;
       });
