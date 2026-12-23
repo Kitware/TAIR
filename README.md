@@ -55,7 +55,7 @@ The navigation grid sizes itself to the number of entries.
 
 ## Styling
 
-`assets/css/tailwind.css` is the Tailwind source: theme colors, fonts (Space Grotesk and Space Mono), the daisyUI theme, and custom utilities. `assets/css/site.css` is generated from it, so don't edit `site.css` directly.
+`assets/css/tailwind.css` is the Tailwind source: theme colors, fonts (Space Grotesk and Space Mono), the daisyUI theme, and custom utilities. `assets/css/site.css` is generated from it, so don't edit `site.css` directly, or commit it to the repository. Running `npm run dev` will build the file for you locally. CI/CD handles building it for the deployed site.
 
 Prefer the daisyUI theme classes (`bg-primary`, `text-base-content`, `bg-base-200`, etc.) and the project utilities defined in `tailwind.css` (`text-heading`, `shadow-card`, `tracking-section`, etc.) over one-off arbitrary values.
 
