@@ -110,7 +110,7 @@ dataset:
     components:
       - derivative
 
-    # PLACEHOLDER: sample download, citation, and links. Replace with real values before merging.
+    # PLACEHOLDER: sample download and links. Replace with real values before merging.
     download:
       label: Download
       info: XX GB | .zip
@@ -135,13 +135,13 @@ dataset:
     citation:
       label: Cite the Derivative Dataset
       code: |
-        @dataset{tair2026derivative,
-          author    = {Author, First and Author, Second},
-          title     = {{TAIR}: Derivative Dataset of Cerebrovascular
-                      Anatomical Models},
+        @dataset{tairderivative2026,
+          author    = {Vicory, Jared and Ravikumar, Sadhana and Adams, Jadie and Lee, Yueh Z. and de Siqueira Bucci, Ana C. and Paniagua, Beatriz and Webb, Jeffrey B. and Clipp, Rachel B.},
+          title     = {{TAIR}: Derivative Imaging Dataset
+                      for Cerebrovascular Disease},
           year      = {2026},
           version   = {1.0},
-          publisher = {Publisher},
+          publisher = {AWS Registry of Open Data},
           url       = {https://tair.kitware.com/clinical-data},
         }
 
