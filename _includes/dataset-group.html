@@ -1,115 +1,179 @@
 {% assign group = include.group %}
 {% assign terms = include.terms %}
 {% assign group_id = group.id | default: "dataset" %}
-  <section id="{{ group_id }}" class="scroll-mt-6 border border-base-300 bg-base-100 shadow-card" aria-labelledby="{{ group_id }}-title">
-    <h2 id="{{ group_id }}-title" class="bg-base-200/60 px-6 py-6 text-xl font-medium text-copy-strong">
-      {{ group.title | escape }}
-    </h2>
+{% assign multi = false %}{% if group.components.size > 1 %}{% assign multi = true %}{% endif %}
+<section id="{{ group_id }}" class="scroll-mt-6 border border-base-300 bg-base-100 shadow-card" aria-labelledby="{{ group_id }}-title">
+  <h2 id="{{ group_id }}-title" class="bg-base-200/60 px-6 py-6 text-xl font-medium text-copy-strong">
+    {{ group.title | escape }}
+  </h2>
 
+  <div class="grid border-t border-base-300{% if multi %} md:grid-cols-2 md:divide-x md:divide-base-300{% endif %}">
     {% for component_key in group.components %}
       {% assign component = site.data.datasets[component_key] %}
-      <div class="border-t border-base-300 px-6 py-9">
-        {% if group.components.size > 1 %}
+      <div class="px-6 py-9{% unless forloop.first %} border-t border-base-300 md:border-t-0{% endunless %}">
+        {% if multi %}
           {% include dataset-card.html dataset=component index=forloop.index plain=true %}
         {% else %}
-          {% include dataset-card.html dataset=component plain=true hide_category=true %}
+          {% include dataset-card.html dataset=component plain=true hide_category=true split=true %}
         {% endif %}
       </div>
     {% endfor %}
+  </div>
 
-    {% if group.download or group.resources %}
-      <div class="grid border-t border-base-300 bg-base-200/60 md:grid-cols-2">
-        {% if group.download %}
-          <div class="border-b border-base-300 px-6 py-9 md:border-b-0 md:border-r">
-            <h3 class="text-base font-medium uppercase text-base-content">Download the data</h3>
-            <a
-              class="btn btn-primary mt-4 w-full justify-start rounded-none text-primary-content items-center"
-              href="{{ group.download.url }}"
-              rel="nofollow"
-            >
-              {% if group.download.icon %}
-                <i class="{{ group.download.icon }} text-lg" aria-hidden="true"></i>
+  {% if group.download or group.resources or group.citation %}
+    {% assign tabs_name = group_id | append: "-tabs" %}
+    <div role="tablist" aria-label="{{ group.title | escape }} options" class="tabs tabs-border border-t border-base-300 bg-base-200/60 px-3 pt-2">
+      {% if group.download %}
+        <label class="tab gap-2 font-medium">
+          <input type="radio" name="{{ tabs_name }}" aria-label="Download" checked>
+          <i class="ri-download-line text-lg" aria-hidden="true"></i>
+          Download
+        </label>
+        <div class="tab-content border-0 border-t border-solid border-base-300 px-3 py-8" role="tabpanel">
+          <div class="grid gap-6{% if group.advanced %} lg:grid-cols-2{% endif %}">
+            <div class="flex flex-col border border-base-300 bg-base-100 p-6">
+              <div class="flex items-center gap-3">
+                <span class="flex size-10 shrink-0 items-center justify-center bg-primary/10 text-primary"><i class="ri-archive-line text-xl" aria-hidden="true"></i></span>
+                <div>
+                  {% if group.advanced %}<p class="font-mono text-xs uppercase tracking-ui text-eyebrow">Option 1 – In your browser</p>{% endif %}
+                  <h3 class="text-base font-semibold leading-snug text-copy-strong">Download the full archive</h3>
+                </div>
+              </div>
+              <p class="mt-4 text-sm">{{ group.download.description | default: "The complete dataset as a single file." | escape }}</p>
+              {% if group.download.facts %}
+                <dl class="mt-4 grid grid-cols-2 gap-3">
+                  {% for fact in group.download.facts %}
+                    <div class="border border-base-300 px-3 py-2">
+                      <dt class="text-xs uppercase tracking-ui text-eyebrow">{{ fact.label | escape }}</dt>
+                      <dd class="mt-0.5 font-mono text-sm text-copy-strong">{{ fact.value | escape }}</dd>
+                    </div>
+                  {% endfor %}
+                </dl>
               {% endif %}
-              <span class="flex flex-grow items-center justify-between">
-                <span>{{ group.download.label }}</span>
-                <span class="text-xs opacity-70">{{ group.download.info }}</span>
-              </span>
-            </a>
-            {% if terms %}
-              <p class="mt-2 text-xs text-base-content/70">
-                By downloading, you agree to the <a href="#{{ terms.id | default: 'terms-of-use' }}">{{ terms.title | default: "Terms of use" | escape }}</a>.
-              </p>
-            {% endif %}
+              <div class="mt-auto pt-6">
+                <a class="btn btn-primary w-full rounded-none text-primary-content" href="{{ group.download.url }}" rel="nofollow">
+                  <i class="{{ group.download.icon | default: 'ri-download-line' }} text-lg" aria-hidden="true"></i>
+                  {{ group.download.button_label | default: "Download" | escape }}
+                  {% unless group.download.facts %}<span class="text-xs font-normal opacity-80">{{ group.download.info }}</span>{% endunless %}
+                </a>
+                {% if terms %}
+                  <p class="mt-2 text-xs text-base-content/70">
+                    By downloading, you agree to the <a href="#{{ terms.id | default: 'terms-of-use' }}">{{ terms.title | default: "Terms of use" | escape }}</a>.
+                  </p>
+                {% endif %}
+              </div>
+            </div>
 
             {% if group.advanced %}
-              <h4 class="mt-6 text-sm font-semibold text-copy-strong">{{ group.advanced.title | default: "Download via the command line" | escape }}</h4>
-              <ol class="mt-2 list-decimal space-y-1 pl-6 text-sm">
-                {% for step in group.advanced.steps %}
-                  <li>{{ step.text }}</li>
-                {% endfor %}
-              </ol>
-              <div class="group relative mt-3 border border-white/35 bg-ink-950">
-                <button
-                  class="hidden group-hover:block btn btn-ghost btn-sm absolute inset-y-1 right-1 z-10 rounded-none text-white hover:bg-white/10 backdrop-blur-xs"
-                  type="button"
-                  data-copy-button
-                  data-copy-success="Copied!"
-                  aria-label="Copy command"
-                >
-                  <i class="ri-file-copy-line text-lg" data-copy-icon aria-hidden="true"></i>
-                  <span data-copy-label>
-                    Copy
-                  </span>
-                </button>
-
-                <pre class="overflow-x-auto p-3 pr-28 font-mono text-xs leading-normal text-white/80"><code data-copy-source>{{- group.advanced.command | escape -}}</code></pre>
+              <div class="flex flex-col border border-base-300 bg-base-100 p-6">
+                <div class="flex items-center gap-3">
+                  <span class="flex size-10 shrink-0 items-center justify-center bg-secondary/10 text-secondary"><i class="ri-terminal-box-line text-xl" aria-hidden="true"></i></span>
+                  <div>
+                    <p class="font-mono text-xs uppercase tracking-ui text-eyebrow">Option 2 – Command line</p>
+                    <h3 class="text-base font-semibold leading-snug text-copy-strong">{{ group.advanced.title | default: "Download with the AWS CLI" | escape }}</h3>
+                  </div>
+                </div>
+                <ol class="mt-4 space-y-3">
+                  {% for step in group.advanced.steps %}
+                    <li class="flex gap-3 text-sm">
+                      <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-ink-950 font-mono text-xs text-white" aria-hidden="true">{{ forloop.index }}</span>
+                      <span class="pt-0.5">{{ step.text }}</span>
+                    </li>
+                  {% endfor %}
+                </ol>
+                <div class="group/code relative mt-4 border border-white/35 bg-ink-950">
+                  <button
+                    class="hidden group-hover/code:block group-focus-within/code:block btn btn-ghost btn-sm absolute inset-y-1 right-1 z-10 rounded-none text-white hover:bg-white/10 backdrop-blur-xs"
+                    type="button"
+                    data-copy-button
+                    data-copy-success="Copied!"
+                    aria-label="Copy command"
+                  >
+                    <i class="ri-file-copy-line text-lg" data-copy-icon aria-hidden="true"></i>
+                    <span data-copy-label>Copy</span>
+                  </button>
+                  <pre class="overflow-x-auto p-3 pr-28 font-mono text-xs leading-normal text-white/80"><code data-copy-source>{{- group.advanced.command | escape -}}</code></pre>
+                </div>
+                {% if group.advanced.note %}
+                  <p class="mt-3 flex items-center gap-2 text-xs"><i class="ri-hard-drive-2-line text-base text-eyebrow" aria-hidden="true"></i>{{ group.advanced.note }}</p>
+                {% endif %}
               </div>
-              <small class="mt-2 block text-xs">{{ group.advanced.note }}</small>
             {% endif %}
           </div>
-        {% endif %}
+        </div>
+      {% endif %}
 
-        {% if group.resources %}
-          <div class="px-6 py-9">
-            <h3 class="text-base font-medium uppercase text-base-content">Resources</h3>
-            <ul class="mt-4 divide-y divide-base-300 border-y border-base-300">
-              {% for resource in group.resources %}
-                <li>
-                  <a
-                    class="group/resource flex items-start gap-3 py-4 no-underline hover:bg-base-100"
-                    href="{{ resource.url | relative_url }}"
-                    {% if resource.download %}download="{{ resource.download }}"{% endif %}
-                  >
-                    {% if resource.icon %}
-                      <i class="{{ resource.icon }} mt-0.5 text-xl text-secondary" aria-hidden="true"></i>
-                    {% endif %}
-                    <span class="flex-grow">
-                      <span class="flex items-center justify-between gap-2 font-semibold text-secondary group-hover/resource:underline">
-                        {{ resource.label | escape }}
-                        {% if resource.info %}<span class="text-xs font-normal text-base-content/60">{{ resource.info | escape }}</span>{% endif %}
-                      </span>
-                      {% if resource.description %}
-                        <span class="mt-1 block text-sm text-base-content">{{ resource.description | escape }}</span>
-                      {% endif %}
-                    </span>
-                    <i class="{% if resource.download %}ri-download-line{% else %}ri-arrow-right-line{% endif %} mt-0.5 text-lg text-base-content/60" aria-hidden="true"></i>
+      {% if group.resources %}
+        <label class="tab gap-2 font-medium">
+          <input type="radio" name="{{ tabs_name }}" aria-label="Resources"{% unless group.download %} checked{% endunless %}>
+          <i class="ri-book-2-line text-lg" aria-hidden="true"></i>
+          Resources
+        </label>
+        <div class="tab-content border-0 border-t border-solid border-base-300 px-3 py-8" role="tabpanel">
+          <div class="grid gap-6{% if group.resources.size > 1 %} md:grid-cols-2{% endif %}">
+            {% for resource in group.resources %}
+              <article class="flex flex-col border border-base-300 bg-base-100 p-6">
+                <div class="flex items-center gap-3">
+                  <span class="flex size-10 shrink-0 items-center justify-center bg-secondary/10 text-secondary"><i class="{{ resource.icon | default: 'ri-file-line' }} text-xl" aria-hidden="true"></i></span>
+                  <h3 class="text-base font-semibold leading-snug text-copy-strong">{{ resource.label | escape }}</h3>
+                </div>
+                {% if resource.description %}
+                  <p class="mt-4 text-sm">{{ resource.description | escape }}</p>
+                {% endif %}
+                {% if resource.meta %}
+                  <ul class="mt-4 flex flex-wrap gap-2" aria-label="Details">
+                    {% for item in resource.meta %}
+                      <li class="border border-base-300 px-2.5 py-1 text-xs text-copy-strong">{{ item | escape }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+                {% if resource.sections %}
+                  <ul class="mt-4 divide-y divide-base-300 border-y border-base-300 text-sm">
+                    {% for section in resource.sections %}
+                      <li><a class="link-unstyled group/section flex items-center justify-between px-2 py-2 text-secondary transition-colors hover:bg-base-200/60" href="{{ section.url | relative_url }}"><span class="group-hover/section:underline">{{ section.label | escape }}</span><i class="ri-arrow-right-s-line text-lg text-base-content/60" aria-hidden="true"></i></a></li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+                <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-6">
+                  <a class="btn btn-outline btn-secondary rounded-none" href="{{ resource.url | relative_url }}"{% if resource.download %} download="{{ resource.download }}"{% endif %}>
+                    <i class="{% if resource.download %}ri-download-line{% else %}ri-arrow-right-line{% endif %} text-lg" aria-hidden="true"></i>
+                    {{ resource.button_label | default: resource.label | escape }}
                   </a>
-                </li>
-              {% endfor %}
-            </ul>
+                  {% if resource.secondary %}
+                    <a class="text-sm" href="{{ resource.secondary.url }}"{% if resource.secondary.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ resource.secondary.label | escape }}</a>
+                  {% endif %}
+                </div>
+              </article>
+            {% endfor %}
           </div>
-        {% endif %}
-      </div>
-    {% endif %}
 
-    {% if group.citation %}
-      <div class="border-t border-base-300 px-6 py-9">
-        <h3 class="text-base font-medium uppercase text-base-content">
-          {{ group.citation.label | default: "Cite the dataset" | escape }}
-        </h3>
-        <div class="mt-6">
+          {% assign help = group.help | default: include.help %}
+          {% if help %}
+            <div class="mt-6 flex flex-col gap-4 bg-ink-950 p-6 text-white md:flex-row md:items-center">
+              <span class="flex size-10 shrink-0 items-center justify-center bg-white/10"><i class="ri-question-answer-line text-xl" aria-hidden="true"></i></span>
+              <div class="flex-grow">
+                <h3 class="text-base font-semibold leading-snug">{{ help.title | escape }}</h3>
+                <p class="mt-1 text-sm text-white/75">{{ help.text | escape }}</p>
+              </div>
+              <a class="btn btn-primary shrink-0 rounded-none text-primary-content" href="mailto:{{ help.email }}">
+                <i class="ri-mail-line text-lg" aria-hidden="true"></i>
+                {{ help.email }}
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if group.citation %}
+        <label class="tab gap-2 font-medium">
+          <input type="radio" name="{{ tabs_name }}" aria-label="{{ group.citation.tab_label | default: 'Cite the dataset' }}"{% unless group.download or group.resources %} checked{% endunless %}>
+          <i class="ri-double-quotes-l text-lg" aria-hidden="true"></i>
+          {{ group.citation.tab_label | default: "Cite the dataset" | escape }}
+        </label>
+        <div class="tab-content border-0 border-t border-solid border-base-300 px-3 py-8" role="tabpanel">
           {% include citation-code.html citation=group.citation %}
         </div>
-      </div>
-    {% endif %}
-  </section>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>

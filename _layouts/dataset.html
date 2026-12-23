@@ -82,7 +82,7 @@ layout: default
       {% for group_key in page.dataset.groups %}
         {% assign group = page.dataset[group_key] %}
         {% if group %}
-          {% include dataset-group.html group=group terms=page.dataset.terms %}
+          {% include dataset-group.html group=group terms=page.dataset.terms help=page.dataset.help %}
         {% endif %}
       {% endfor %}
 

@@ -1,6 +1,7 @@
 {% assign dataset = include.dataset %}
 
-<article class="flex flex-col{% unless include.plain %} border-b border-r border-base-300 bg-base-100 px-6 py-9{% endunless %}">
+<article class="{% if include.split %}grid gap-x-12 xl:grid-cols-2 xl:items-start{% else %}flex flex-col{% endif %}{% unless include.plain %} border-b border-r border-base-300 bg-base-100 px-6 py-9{% endunless %}">
+  {% if include.split %}<div>{% endif %}
   {% if dataset.coming_soon %}
   <!-- Remove this notice when the model is available -->
   <div class="bg-blue-50 border-l border-l-4 border-blue-800 text-blue-800 col-span-full mb-8 p-4">
@@ -38,8 +39,10 @@
     </div>
   {% endif %}
 
+  {% if include.split %}</div>{% endif %}
+
   {% if dataset.details %}
-    <dl class="mt-6 border-t border-base-300">
+    <dl class="mt-6 border-t border-base-300{% if include.split %} xl:mt-0{% endif %}">
       {% for detail in dataset.details %}
         <div class="flex min-h-11.5 flex-col justify-between gap-1 border-b border-base-300 py-3 text-sm leading-normal sm:flex-row sm:items-center sm:gap-5">
           <dt class="uppercase tracking-ui text-base-content">
@@ -48,7 +51,7 @@
               <span class="text-xs normal-case text-eyebrow">({{ detail.note | escape }})</span>
             {% endif %}
           </dt>
-          <dd class="font-mono text-copy-strong sm:max-w-2/3 sm:text-right">
+          <dd class="font-mono text-copy-strong sm:text-right {% if include.plain and include.split != true %}sm:whitespace-nowrap{% else %}sm:max-w-2/3{% endif %}">
             {{ detail.value | escape }}
           </dd>
         </div>

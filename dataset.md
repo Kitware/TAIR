@@ -51,6 +51,12 @@ dataset:
     - label: Last update
       value: November 13, 2026
 
+  # Contact card shown in each dataset's Resources tab
+  help:
+    title: Questions about the data?
+    text: Contact the TAIR team with questions about the datasets, file contents, or citing TAIR in your work.
+    email: TAIRcontact@kitware.com
+
   groups:
     - clinical
     - derivative
@@ -69,6 +75,12 @@ dataset:
       url: "https://multimodal-imaging-for-cerebrovascular-disease.s3.us-east-1.amazonaws.com/tair-project-data.zip"
       icon: ri-download-line
       more_label: Command line, tutorial & data dictionary
+      description: The complete clinical dataset, CTA/MRA and fluoroscopy, as a single archive.
+      facts:
+        - label: Size
+          value: 70 GB
+        - label: Format
+          value: .zip
 
     advanced:
       steps:
@@ -80,15 +92,33 @@ dataset:
 
     resources:
       - label: Tutorial notebook
-        description: Explore the bucket, find a patient, and load CTA/MRA and fluoroscopy data in Python.
+        description: A hands-on Python notebook. Find a patient in manifest.csv, download just that patient's data, and load a CTA/MRA volume and a fluoroscopy video.
         url: /_notebooks/tutorial.ipynb
         download: tutorial.ipynb
+        button_label: Download notebook
         icon: ri-book-open-line
-        info: .ipynb
+        meta:
+          - Python 3.10+
+          - 30–45 minutes
+          - No AWS account needed
+        secondary:
+          label: View on GitHub
+          url: https://github.com/Kitware/TAIR/blob/main/_notebooks/tutorial.ipynb
+          new_tab: true
       - label: Data organization and data dictionary
-        description: Folder structure, file naming, and the columns in manifest.csv and the fluoroscopy OCR tables.
+        description: How the dataset is organized, what each file contains, and which patients have which data.
         url: /clinical-data/data-dictionary/#clinical-dataset
+        button_label: Open data dictionary
         icon: ri-file-list-3-line
+        sections:
+          - label: Data organization
+            url: /clinical-data/data-dictionary/#clinical-data-organization
+          - label: Data manifest
+            url: /clinical-data/data-dictionary/#clinical-data-manifest
+          - label: Patient coverage
+            url: /clinical-data/data-dictionary/#clinical-patient-coverage
+          - label: Data dictionary
+            url: /clinical-data/data-dictionary/#clinical-data-dictionary
 
     citation:
       label: Cite the Clinical Dataset
@@ -117,6 +147,12 @@ dataset:
       url: "https://example.com/tair-derivative-data.zip"
       icon: ri-download-line
       more_label: Command line & data dictionary
+      description: The complete derivative dataset as a single archive.
+      facts:
+        - label: Size
+          value: XX GB
+        - label: Format
+          value: .zip
 
     advanced:
       steps:
@@ -130,6 +166,7 @@ dataset:
       - label: Data organization and data dictionary
         description: Folder structure, file naming, and file contents for the derivative dataset.
         url: /clinical-data/data-dictionary/#derivative-dataset
+        button_label: Open data dictionary
         icon: ri-file-list-3-line
 
     citation:
