@@ -50,6 +50,9 @@ dataset:
       value: November 13, 2026
     - label: Last update
       value: November 13, 2026
+    - label: Data utilization
+      value: Usage report
+      url: /usage/
 
   # Contact card shown in each dataset's Resources tab
   help:
