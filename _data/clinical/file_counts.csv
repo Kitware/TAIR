@@ -1,0 +1,24 @@
+Data group,Relative source path or pattern,Files,Patients,Grain / format,Relationship or interpretation
+Patient manifest,manifest.csv,1,495,Patient row,495 data rows. patient_id joins to the five-digit folder name.
+Patient folders,<patient_id>/,,500,Patient folder,"Contains FLUORO, SCANS, or both. See Patient Coverage for manifest membership."
+Fluoroscopy,<patient_id>/FLUORO/<plane>/,"1,529",150,Video variants + OCR,"264 clip groups keyed by patient, plane folder, label and take."
+FLUORO folder A,<patient_id>/FLUORO/A/,864,150,Video variants + OCR,Folder code is part of the clip key. View mapping is undocumented.
+FLUORO folder B,<patient_id>/FLUORO/B/,647,111,Video variants + OCR,Folder code is part of the clip key. View mapping is undocumented.
+FLUORO folder C,<patient_id>/FLUORO/C/,18,3,Video variants + OCR,Folder code is part of the clip key. View mapping is undocumented.
+Base masked video,<patient_id>/FLUORO/<plane>/<label>_<take>_masked.mp4,264,150,MP4 per clip and variant,"Pairs by patient, plane folder, label and take."
+Roadmap video,<patient_id>/FLUORO/<plane>/<label>_<take>_masked_roadmap.mp4,264,150,MP4 per clip and variant,"Pairs by patient, plane folder, label and take."
+Unlabeled video,<patient_id>/FLUORO/<plane>/<label>_<take>_masked_unlabeled.mp4,264,150,MP4 per clip and variant,"Pairs by patient, plane folder, label and take."
+WC2 video,<patient_id>/FLUORO/<plane>/<label>_<take>_masked_WC2.mp4,4,4,MP4 per clip and variant,Literal filename suffix. Parameter and units are undocumented.
+WC5 video,<patient_id>/FLUORO/<plane>/<label>_<take>_masked_WC5.mp4,1,1,MP4 per clip and variant,Literal filename suffix. Parameter and units are undocumented.
+WC22 video,<patient_id>/FLUORO/<plane>/<label>_<take>_masked_WC22.mp4,2,1,MP4 per clip and variant,Literal filename suffix. Parameter and units are undocumented.
+WC23 video,<patient_id>/FLUORO/<plane>/<label>_<take>_masked_WC23.mp4,181,103,MP4 per clip and variant,Literal filename suffix. Parameter and units are undocumented.
+WC35 video,<patient_id>/FLUORO/<plane>/<label>_<take>_masked_WC35.mp4,23,23,MP4 per clip and variant,Literal filename suffix. Parameter and units are undocumented.
+WC50 video,<patient_id>/FLUORO/<plane>/<label>_<take>_masked_WC50.mp4,262,148,MP4 per clip and variant,Literal filename suffix. Parameter and units are undocumented.
+OCR sidecars,<patient_id>/FLUORO/<plane>/<label>_<take>_masked_ocr.csv,264,150,CSV per clip,"9,376,350 data rows across two header layouts. Join to video using the clip key."
+Scan volumes,<patient_id>/SCANS/<scan_code>_defaced[...].nii[.gz],601,425,NIfTI per file,Use patient_id for the patient join and the full relative path as the file key.
+CTA-H,<patient_id>/SCANS/CTA-H_defaced[_2].nii.gz,393,392,NIfTI per file,One patient has a second CTA-H volume named with the _2 suffix.
+CTA-N,<patient_id>/SCANS/CTA-N_defaced.nii.gz,100,100,NIfTI per file,See Data Dictionary for filename codes.
+CTA-HN,<patient_id>/SCANS/CTA-HN_defaced.nii.gz,87,87,NIfTI per file,See Data Dictionary for filename codes.
+MRA-H,<patient_id>/SCANS/MRA-H_defaced.nii[.gz],21,20,NIfTI per file,Includes one uncompressed .nii volume.
+MRA-N,<patient_id>/SCANS/MRA-N_defaced.nii.gz,0,0,NIfTI per file,Field exists in manifest. Zero corresponding files observed.
+MRA-HN,<patient_id>/SCANS/MRA-HN_defaced.nii.gz,0,0,NIfTI per file,Field exists in manifest. Zero corresponding files observed.

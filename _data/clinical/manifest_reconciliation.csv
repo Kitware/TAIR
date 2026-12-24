@@ -1,0 +1,15 @@
+Manifest field,Manifest positive patients,Disk positive patients,Differing values,Comparison,Scope
+fluoro,144,145,1,Presence,See Patient Coverage for field-level differences.
+fluoro_A,144,145,1,Folder with files,See Patient Coverage for field-level differences.
+fluoro_B,108,106,2,Folder with files,See Patient Coverage for field-level differences.
+fluoro_C,3,3,0,Folder with files,Values agree across manifest patients.
+scans,420,420,0,Presence,Values agree across manifest patients.
+CTA-H,390,390,0,File count,Values agree across manifest patients.
+CTA-N,99,99,0,File count,Values agree across manifest patients.
+CTA-HN,84,84,0,File count,Values agree across manifest patients.
+MRA-H,20,20,1,File count,See Patient Coverage for field-level differences.
+MRA-N,0,0,0,File count,Values agree across manifest patients.
+MRA-HN,0,0,0,File count,Values agree across manifest patients.
+CTA + MRA,9,9,0,Both modalities,All 500 folders on disk: 9 patients.
+Fluoro + CTA,59,60,1,Both modalities,All 500 folders on disk: 65 patients.
+Fluoro + MRA,19,19,0,Both modalities,All 500 folders on disk: 19 patients.

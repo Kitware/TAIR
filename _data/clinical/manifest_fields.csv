@@ -1,0 +1,14 @@
+Field,Data type,Description
+patient_id,String,Unique five-digit patient ID.
+fluoro,String,Reported presence of fluoroscopy assets.
+fluoro_A,Integer,Reported presence of files in FLUORO/A
+fluoro_B,Integer,Reported presence of files in FLUORO/B
+fluoro_C,Integer,Reported presence of files in FLUORO/C
+scans,String,Reported presence of scan volumes (CTA/MRA)
+CTA-H,Integer,Reported file count for CT angiography of the head
+CTA-N,Integer,Reported file count for CT angiography of the neck
+CTA-HN,Integer,Reported file count for CT angiography of the head and neck
+MRA-H,Integer,Reported file count for MR angiography of the head
+MRA-N,Integer,Reported file count for MR angiography of the neck
+MRA-HN,Integer,Reported file count for MR angiography of the head and neck
+notes,String/blank,"Free-text manifest notes. 1 populated, 494 blank."

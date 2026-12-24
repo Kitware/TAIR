@@ -1,0 +1,30 @@
+{%- comment -%}
+  Renders a table from a CSV in _data. The first CSV row is the header.
+  rows:    the data, e.g. site.data.clinical.file_counts
+  numeric: comma-separated column names to right-align
+  code:    comma-separated column names to show in monospace
+  id:      optional id for the table
+  scroll:  set to true to cap the height and scroll inside the table
+{%- endcomment -%}
+{%- assign numeric = include.numeric | split: "," -%}
+{%- assign code = include.code | split: "," -%}
+<div class="not-prose my-6 overflow-x-auto border border-base-300{% if include.scroll %} max-h-[36rem] overflow-y-auto{% endif %}">
+<table class="table table-sm"{% if include.id %} id="{{ include.id }}"{% endif %}>
+<thead class="sticky top-0 z-10 bg-base-200 text-copy-strong">
+<tr>
+{%- for pair in include.rows.first -%}
+<th class="align-bottom{% if numeric contains pair[0] %} text-right{% endif %}">{{ pair[0] | escape }}</th>
+{%- endfor -%}
+</tr>
+</thead>
+<tbody>
+{%- for row in include.rows -%}
+<tr>
+{%- for pair in row -%}
+<td class="align-top{% if numeric contains pair[0] %} text-right tabular-nums whitespace-nowrap{% endif %}{% if code contains pair[0] %} font-mono text-xs{% endif %}">{{ pair[1] | escape | newline_to_br }}</td>
+{%- endfor -%}
+</tr>
+{%- endfor -%}
+</tbody>
+</table>
+</div>

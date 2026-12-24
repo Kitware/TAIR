@@ -51,6 +51,8 @@
   --color-heading: #373735;
   --color-copy-strong: #1b1b1b;
   --color-nav-muted: #595959;
+  /* Non-interactive labels (eyebrows, notes). Neutral so they are not mistaken for links. */
+  --color-eyebrow: #6b6a67;
   --color-primary-dark: #004078;
   --color-primary-bright: #0068c7;
   --color-callout-muted: #c8dff2;
