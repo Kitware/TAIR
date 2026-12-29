@@ -133,43 +133,43 @@ Each `*_ocr.csv` sidecar contains one row per frame. The clip key is patient ID,
 
 {% include data-table.html rows=site.data.clinical.filename_fields code="Field" %}
 
-<!-- PLACEHOLDER: sample derivative dataset content. Replace with the real structure before merging. -->
-
 ## Derivative dataset {#derivative-dataset}
 
-### Bucket layout
+### Data organization {#derivative-data-organization}
+
+The derivative products are organized into annotated patient data and synthetic 3D geometries.
 
 ```text
-s3://example-bucket/
-├── manifest.csv                     # one row per model
-├── tair-derivative-data.zip         # the full derivative dataset as a single archive
-└── <patient_id>/
-    ├── segmentation/
-    │   └── <scan>_seg.nii.gz
-    ├── centerlines/
-    │   └── <scan>_centerlines.vtk
-    └── models/
-        ├── <scan>_mesh.vtk
-        ├── <scan>_scene.usd
-        └── <scan>_graph.json
+TAIR_Derivative_Products/
+├── data_manifest.csv
+├── data_dictionary.json
+├── README.md
+│
+├── annotated_patient/
+│   ├── PATIENT_001/
+│   │   ├── fluoroscopy/
+│   │   │   └── FLUORO_001/
+│   │   │       ├── images.dcm
+│   │   │       ├── annotations.json
+│   │   │       └── metadata.json
+│   │   │
+│   │   └── cta_mra_segmentations/
+│   │       └── SEG_001/
+│   │           ├── image.nii.gz
+│   │           ├── segmentation.nii.gz
+│   │           ├── annotations.json
+│   │           └── metadata.json
+│   │
+│   ├── PATIENT_002/
+│   └── PATIENT_003/
+│
+└── synthetic_3d_geometries/
+    ├── SYN_001/
+    │   ├── vascular_geometry.vtp
+    │   ├── centerlines.vtp
+    │   ├── surrounding_tissue.vtp
+    │   ├── labels.json
+    │   └── metadata.json
+    │
+    └── SYN_002/
 ```
-
-### Files
-
-| File | Contents |
-| --- | --- |
-| `<scan>_seg.nii.gz` | Vessel segmentation label map |
-| `<scan>_centerlines.vtk` | Vessel centerlines |
-| `<scan>_mesh.vtk` | Surface mesh of the segmented vasculature |
-| `<scan>_scene.usd` | OpenUSD scene for simulation |
-| `<scan>_graph.json` | Vessel graph with branch and node attributes |
-
-### `manifest.csv`
-
-| Column | Meaning |
-| --- | --- |
-| `patient_id` | Patient ID, matching the clinical dataset |
-| `scan` | Source CTA/MRA scan |
-| `segmentation` | `yes` if a segmentation is available |
-| `centerlines` | `yes` if centerlines are available |
-| `model` | `yes` if a mesh, USD scene, and graph are available |
