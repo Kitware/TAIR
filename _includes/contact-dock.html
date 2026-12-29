@@ -1,0 +1,27 @@
+{%- comment -%}
+  Compact contact bar fixed to the bottom of the viewport. It appears after
+  the visitor scrolls past the hero, hides when the full contact section
+  (#contact) comes into view, and can be dismissed for the session.
+  Content comes from the page's contact frontmatter.
+{%- endcomment -%}
+{%- assign contact = include.contact -%}
+<aside
+  id="contact-dock"
+  class="pointer-events-none fixed inset-x-3 bottom-3 z-40 flex translate-y-[150%] items-center gap-3 bg-contact py-3 pl-4 pr-2 text-white opacity-0 shadow-navigation transition-all duration-300 sm:inset-x-auto sm:right-6 sm:bottom-6"
+  aria-label="Contact the TAIR team"
+  inert
+>
+  <i class="ri-question-answer-line hidden text-xl text-white/80 sm:block" aria-hidden="true"></i>
+  <p class="flex-grow text-sm">
+    <strong class="font-semibold">{{ contact.headline | default: "Questions?" | escape }}</strong>
+    <span class="hidden text-white/75 md:inline">We're happy to help.</span>
+  </p>
+  <a class="btn btn-primary btn-sm shrink-0 rounded-none text-primary-content" href="mailto:{{ contact.email }}">
+    <i class="ri-mail-line" aria-hidden="true"></i>
+    {{ contact.button.label | default: "Contact us" | escape }}
+  </a>
+  <button class="btn btn-ghost btn-sm btn-square shrink-0 rounded-none text-white hover:bg-white/10" type="button" aria-label="Dismiss" data-contact-dock-dismiss>
+    <i class="ri-close-line text-lg" aria-hidden="true"></i>
+  </button>
+</aside>
+<script src="{{ '/assets/js/contact-dock.js' | relative_url }}" defer></script>

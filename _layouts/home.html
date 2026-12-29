@@ -373,4 +373,8 @@ layout: default
     </div>
   </div>
 </section>
+
+{% if page.contact %}
+  {% include contact-dock.html contact=page.contact %}
+{% endif %}
 </div>
