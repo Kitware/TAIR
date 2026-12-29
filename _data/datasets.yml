@@ -47,6 +47,6 @@ derivative:
     - label: Release 1
       value: 100 models + 1 population SSM
     - label: Formats
-      value: VTK · NIfTI · OpenUSD · JSON graphs
+      value: VTK · NIfTI · Slicer .seg.nrrd · OpenUSD · JSON graphs
     - label: Derivatives
       value: Meshes, centerlines, SSM coefficients
