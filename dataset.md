@@ -167,13 +167,15 @@ dataset:
 
     resources:
       - label: Data organization and data dictionary
-        description: How the derivative dataset is organized, and the fields in its data manifest.
+        description: How the derivative dataset is organized, what each file contains, and the fields in its metadata.
         url: /clinical-data/data-dictionary/#derivative-dataset
         button_label: Open data dictionary
         icon: ri-file-list-3-line
         sections:
           - label: Data organization
             url: /clinical-data/data-dictionary/#derivative-data-organization
+          - label: Data manifest
+            url: /clinical-data/data-dictionary/#derivative-data-manifest
           - label: Data dictionary
             url: /clinical-data/data-dictionary/#derivative-data-dictionary
 

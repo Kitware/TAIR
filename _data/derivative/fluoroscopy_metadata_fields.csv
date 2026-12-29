@@ -12,4 +12,4 @@ dsa_clip_count,Integer,Count,Number of DSA clips.
 roadmap_clip_count,Integer,Count,Number of roadmap clips.
 native_fluoro_clip_count,Integer,Count,Number of native fluoroscopy clips.
 reviewed_frame_percent,Float,0–100%,Percentage of clip frames reviewed by a clinician.
-labels_present,Object (string: string),"Keys: automated device, automated vessel, manually reviewed device, manually reviewed vessel. Values: color name and RGB, e.g., red (255, 0, 0)",Labels shown in the videos and their display colors.
+labels_present,Object (string: string),"Keys: automated device, automated vessel, manually reviewed device, manually reviewed vessel. Values: color name and RGB, e.g., `red (255, 0, 0)`",Labels shown in the videos and their display colors.

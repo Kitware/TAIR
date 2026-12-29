@@ -7,6 +7,7 @@
            (the column itself is not shown)
   id:      optional id for the table
   scroll:  set to true to cap the height and scroll inside the table
+  Text between `backticks` in a cell is shown as inline code.
 {%- endcomment -%}
 {%- assign numeric = include.numeric | split: "," -%}
 {%- assign code = include.code | split: "," -%}
@@ -30,13 +31,13 @@
 {%- if group_col and row[group_col] != current_group -%}
 {%- assign current_group = row[group_col] -%}
 {%- if current_group != "" and current_group -%}
-<tr class="bg-base-200/50"><th colspan="{{ colspan }}" scope="colgroup" class="font-medium italic text-copy-strong">{{ current_group | escape }}</th></tr>
+<tr class="bg-base-200/50"><th colspan="{{ colspan }}" scope="colgroup" class="font-medium italic text-copy-strong">{%- assign parts = current_group | escape | split: "`" -%}{%- for part in parts -%}{%- assign odd = forloop.index0 | modulo: 2 -%}{%- if odd == 1 -%}<code class="font-mono not-italic">{{ part }}</code>{%- else -%}{{ part }}{%- endif -%}{%- endfor -%}</th></tr>
 {%- endif -%}
 {%- endif -%}
 <tr>
 {%- for pair in row -%}
 {%- if pair[0] != group_col -%}
-<td class="align-top{% if numeric contains pair[0] %} text-right tabular-nums whitespace-nowrap{% endif %}{% if code contains pair[0] %} font-mono text-xs{% endif %}">{{ pair[1] | escape | newline_to_br }}</td>
+<td class="align-top{% if numeric contains pair[0] %} text-right tabular-nums whitespace-nowrap{% endif %}{% if code contains pair[0] %} font-mono text-xs{% endif %}">{%- assign parts = pair[1] | escape | split: "`" -%}{%- for part in parts -%}{%- assign odd = forloop.index0 | modulo: 2 -%}{%- if odd == 1 -%}<code class="font-mono text-xs">{{ part }}</code>{%- else -%}{{ part | newline_to_br }}{%- endif -%}{%- endfor -%}</td>
 {%- endif -%}
 {%- endfor -%}
 </tr>

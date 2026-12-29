@@ -135,9 +135,11 @@ Each `*_ocr.csv` sidecar contains one row per frame. The clip key is patient ID,
 
 ## Derivative dataset {#derivative-dataset}
 
+The TAIR derivative products dataset contains (1) fluoroscopy images with anatomical, device, and procedural annotations; (2) computed tomography angiography (CTA) and magnetic resonance angiography (MRA) segmentations with anatomical annotations; and (3) synthetic three-dimensional vascular geometries with centerlines, anatomical and pathology labels, and corresponding surrounding tissue. Clinical derivatives are grouped by pseudonymous patient identifier; synthetic geometries are maintained separately.
+
 ### Data organization {#derivative-data-organization}
 
-The derivative products are organized into annotated patient data and synthetic 3D geometries.
+The dataset is organized into three top-level collections: fluoroscopy annotations, CTA/MRA segmentations, and independently generated synthetic vascular geometries. The fluoroscopy and CTA/MRA collections are each organized by patient ID. Each fluoroscopy patient directory holds one subdirectory per imaging plane with the annotation and visualization videos, contrast injection annotations, and metadata. Each CTA/MRA patient directory holds the defaced source image, the vessel segmentation labelmap, the vessel centerlines (one file per connected component of the vessel tree), the surface mesh, and a metadata file. Not every patient has both fluoroscopy and CTA/MRA data. Patient IDs are shared across the two collections, so data from the same patient can be linked, and the data manifest lists which modalities are available for each patient. Each synthetic case directory contains the synthetic image, segmentation, centerlines, surface mesh, and metadata.
 
 ```text
 TAIR_Derivative_Products/
@@ -145,73 +147,99 @@ TAIR_Derivative_Products/
 ├── data_dictionary.json
 ├── README.md
 │
-├── annotated_patient/
-│   ├── PATIENT_001/
-│   │   ├── fluoroscopy/
-│   │   │   └── FLUORO_001/
-│   │   │       ├── images.dcm
-│   │   │       ├── annotations.json
-│   │   │       └── metadata.json
-│   │   │
-│   │   └── cta_mra_segmentations/
-│   │       └── SEG_001/
-│   │           ├── image.nii.gz
-│   │           ├── segmentation.nii.gz
-│   │           ├── annotations.json
-│   │           └── metadata.json
-│   │
-│   ├── PATIENT_002/
-│   └── PATIENT_003/
+├── fluoroscopy_annotations/
+│   ├── <PATIENT_ID>/                              e.g. 00136
+│   │   └── <PLANE>/                               imaging plane, e.g. A
+│   │       ├── <PATIENT_ID>_<PLANE>_annotations.mp4
+│   │       ├── <PATIENT_ID>_<PLANE>_visualization.mp4
+│   │       ├── <PATIENT_ID>_<PLANE>_metadata.json
+│   │       └── <PATIENT_ID>_<PLANE>_contrast_injections.json
+│   ├── <PATIENT_ID>/
+│   └── ...
+│
+├── cta_mra_segmentations/
+│   ├── <PATIENT_ID>/                              e.g. 00020
+│   │   ├── <PATIENT_ID>_CTA-H_defaced.nii.gz      (or _CTA-HN_defaced.nii.gz)
+│   │   ├── <PATIENT_ID>_cta_postprocessed_v2_coretree_newlabels_manual.seg.nrrd
+│   │   ├── metadata.json
+│   │   ├── centerlines/
+│   │   │   ├── <PATIENT_ID>_sdf_c0_centerlines.vtp
+│   │   │   ├── <PATIENT_ID>_sdf_c1_centerlines.vtp          if present
+│   │   │   └── <PATIENT_ID>_sdf_c2_centerlines.vtp          if present
+│   │   └── mesh/
+│   │       └── <PATIENT_ID>_cta_postprocessed_v2_coretree_newlabels_manual_mesh_sdf_s0.5_sep0.6_main5.vtp
+│   ├── <PATIENT_ID>/
+│   └── ...
 │
 └── synthetic_3d_geometries/
-    ├── SYN_001/
-    │   ├── vascular_geometry.vtp
-    │   ├── centerlines.vtp
-    │   ├── surrounding_tissue.vtp
-    │   ├── labels.json
+    ├── synthetic_<SYNTHETIC_CASE_ID>/
+    │   ├── synthetic_<SYNTHETIC_CASE_ID>_centerlines.vtp
+    │   ├── synthetic_<SYNTHETIC_CASE_ID>_mesh.vtp
+    │   ├── synthetic_<SYNTHETIC_CASE_ID>_image.nii.gz
+    │   ├── synthetic_<SYNTHETIC_CASE_ID>_segmentation.nii.gz
     │   └── metadata.json
-    │
-    └── SYN_002/
+    ├── synthetic_<SYNTHETIC_CASE_ID>/
+    └── ...
 ```
 
-### Data dictionary {#derivative-data-dictionary}
+### Data manifest {#derivative-data-manifest}
 
-#### Data manifest fields
-
-Fields in `data_manifest.csv`.
+The manifest is distributed as a comma-separated values (CSV) file named `data_manifest.csv` at the root of the dataset. Each row in the manifest represents a single released file. Multiple files belonging to the same derivative product share a common product identifier.
 
 {% include data-table.html rows=site.data.derivative.manifest_fields code="Field" %}
 
+### Data dictionary {#derivative-data-dictionary}
+
+The data dictionary specifies metadata fields, data types, units, and annotation conventions.
+
 #### Common metadata fields
 
-Fields shared by the metadata of all TAIR derivative products.
+Each product's `metadata.json` should include the applicable common fields below. Patient identifiers must be pseudonymous and must not encode direct patient identifiers.
 
 {% include data-table.html rows=site.data.derivative.common_metadata_fields code="Field" %}
 
 #### Fluoroscopy metadata and annotation fields
 
-Fields in `metadata.json`, one per case and imaging plane.
+Fluoroscopy derivatives include, for each case and imaging plane, two videos with frame-level annotations of devices and vessels, and the times of contrast injections. Contrast injection fields belong in `contrast_injections.json`; frame count, frame rate, and image size are properties of the video files. The fields below are in `metadata.json`, one per case and imaging plane.
 
 {% include data-table.html rows=site.data.derivative.fluoroscopy_metadata_fields code="Field" %}
 
 #### Fluoroscopy annotation labels and contrast injection metadata
 
+The visualization video shows the original frame (left) beside the same frame with the annotation masks overlaid (right). A red frame outline lasting approximately 1 s marks each contrast injection. The annotations video shows only the masks, on a black background, and is intended to facilitate per-frame mask extraction: each label can be extracted by its color, and frames correspond one-to-one with those of the visualization video.
+
 {% include data-table.html rows=site.data.derivative.fluoroscopy_labels_contrast group="Group" %}
 
 #### Vessel labels
 
-Vessel labels across the dataset (100 cases). `label_id` and `anatomical_label` are as in `metadata.json`. Cases is the number of cases in which the structure is segmented. This labeling follows the TopBrain convention.
+CTA/MRA derivatives include source images, segmentation labelmaps, and anatomical annotations. The vessel labels below cover the dataset (100 cases). `label_id` and `anatomical_label` are as in `metadata.json`, and Cases is the number of cases in which the structure is segmented. This labeling follows the TopBrain convention.
 
 {% include data-table.html rows=site.data.derivative.vessel_labels group="Group" numeric="label_id,Cases" code="anatomical_label" %}
 
 #### CTA/MRA segmentation metadata and annotation fields
 
-Fields in `metadata.json`, one per case.
+Per-structure measurements may be represented as repeated records rather than scalar image-level fields. The fields below are in `metadata.json`, one per case.
 
 {% include data-table.html rows=site.data.derivative.cta_mra_segmentation_fields group="Group" code="Field" %}
 
+Validation metadata should identify the reference segmentation and the exact calculation method. TAIR's proposed validation targets of Dice coefficient ≥ 0.72 and average Hausdorff distance ≤ 0.5 mm are acceptance criteria, not measured results.
+
 #### Synthetic case metadata fields
 
-Fields in the metadata JSON, one per synthetic case.
+Synthetic derivatives include vascular surface geometry, vessel centerlines, anatomical and pathology labels, and surrounding tissue. Branch-level and pointwise measurements should be stored in appropriately indexed geometry arrays when available. The fields below are in the metadata JSON, one per synthetic case.
 
 {% include data-table.html rows=site.data.derivative.synthetic_case_fields group="Group" code="Field" %}
+
+#### Anatomical and pathology label categories
+
+A shared controlled vocabulary should be applied across products, with the final label set tailored to released anatomical regions.
+
+{% include data-table.html rows=site.data.derivative.label_categories code="Category" %}
+
+#### Data types, units, and coordinate conventions
+
+Distances and vessel diameters should use millimeters, areas square millimeters, volumes cubic millimeters, branching angles degrees, curvature inverse millimeters, and tortuosity dimensionless values. Fluoroscopy annotation coordinates use image pixels unless otherwise specified. Three-dimensional products must declare coordinate conventions (e.g., LPS, RAS, or local) and units. Related products should document required transformations. Missing values should use explicit null representations where supported. Definitions of tortuosity, curvature, and pathology severity must be documented to prevent ambiguous interpretation.
+
+#### Data provenance and validation
+
+Each product should record source identifiers, processing software and versions, generation methods, annotation review status, quality metrics, schema version, creation date, and product relationships. Clinical derivatives should include documented de-identification and distribution status without exposing direct patient identifiers. The data manifest tracks file paths, formats, checksums, and relationships, while the data dictionary defines the interpretation of their contents.
