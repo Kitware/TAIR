@@ -170,13 +170,13 @@ team:
   text: >-
     A collaboration bringing technical and clinical expertise together across three areas of research.
   groups:
-    - name: Data
+    - name: Clinical Data
       lead_type: Clinical Lead
       lead_institution: University of North Carolina at Chapel Hill
       members:
         - Kitware, Inc.
         - University of Pittsburgh Medical Center
-    - name: Anatomic modeling
+    - name: Derivative Data
       lead_type: Technical Lead
       lead_institution: Kitware, Inc.
       members:
