@@ -1,0 +1,15 @@
+Field,Type,Units/values,Description
+fluoroscopy_id,String,ID,Case identifier.
+plane,String,"A, B",Imaging plane.
+visualization_file,String,mp4,Visualization video filename.
+annotations_file,String,mp4,Annotations video filename.
+contrast_injections_file,String,JSON,Contrast injection times filename.
+duration_minutes,Float,Minutes,Video duration.
+frame_rate,Float,Frames/s,Video frame rate.
+image_width,Integer,Pixels,Width of a single image; the visualization video is twice as wide.
+image_height,Integer,Pixels,Image height.
+dsa_clip_count,Integer,Count,Number of DSA clips.
+roadmap_clip_count,Integer,Count,Number of roadmap clips.
+native_fluoro_clip_count,Integer,Count,Number of native fluoroscopy clips.
+reviewed_frame_percent,Float,0–100%,Percentage of clip frames reviewed by a clinician.
+labels_present,Object (string: string),"Keys: automated device, automated vessel, manually reviewed device, manually reviewed vessel. Values: color name and RGB, e.g., red (255, 0, 0)",Labels shown in the videos and their display colors.

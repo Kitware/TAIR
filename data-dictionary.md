@@ -181,3 +181,37 @@ TAIR_Derivative_Products/
 Fields in `data_manifest.csv`.
 
 {% include data-table.html rows=site.data.derivative.manifest_fields code="Field" %}
+
+#### Common metadata fields
+
+Fields shared by the metadata of all TAIR derivative products.
+
+{% include data-table.html rows=site.data.derivative.common_metadata_fields code="Field" %}
+
+#### Fluoroscopy metadata and annotation fields
+
+Fields in `metadata.json`, one per case and imaging plane.
+
+{% include data-table.html rows=site.data.derivative.fluoroscopy_metadata_fields code="Field" %}
+
+#### Fluoroscopy annotation labels and contrast injection metadata
+
+{% include data-table.html rows=site.data.derivative.fluoroscopy_labels_contrast group="Group" %}
+
+#### Vessel labels
+
+Vessel labels across the dataset (100 cases). `label_id` and `anatomical_label` are as in `metadata.json`. Cases is the number of cases in which the structure is segmented. This labeling follows the TopBrain convention.
+
+{% include data-table.html rows=site.data.derivative.vessel_labels group="Group" numeric="label_id,Cases" code="anatomical_label" %}
+
+#### CTA/MRA segmentation metadata and annotation fields
+
+Fields in `metadata.json`, one per case.
+
+{% include data-table.html rows=site.data.derivative.cta_mra_segmentation_fields group="Group" code="Field" %}
+
+#### Synthetic case metadata fields
+
+Fields in the metadata JSON, one per synthetic case.
+
+{% include data-table.html rows=site.data.derivative.synthetic_case_fields group="Group" code="Field" %}

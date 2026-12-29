@@ -1,0 +1,13 @@
+Field,Data type,Description
+product_id,String,Unique identifier for the derivative product.
+product_type,Enum,"FLUORO, CTA_MRA_SEG, or SYN_3D."
+patient_id,String / null,Pseudonymous patient identifier for clinical derivatives; null for independent synthetic models.
+source_id,String / null,"Source study, model, or generation process identifier."
+coordinate_system,Enum,"LPS, RAS, LOCAL, or PIXEL."
+spatial_units,String,"Spatial units, typically millimeters."
+creation_date,String,ISO 8601 creation date.
+generation_method,String,Derivation or generation method.
+software_name,String,Processing software.
+software_version,String,Processing software version.
+annotation_method,Enum,"Manual, Automated, Semi-automated, or None."
+schema_version,String,Version of the data dictionary.

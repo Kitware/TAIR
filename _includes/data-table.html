@@ -3,25 +3,41 @@
   rows:    the data, e.g. site.data.clinical.file_counts
   numeric: comma-separated column names to right-align
   code:    comma-separated column names to show in monospace
+  group:   optional column name whose values become sub-heading rows
+           (the column itself is not shown)
   id:      optional id for the table
   scroll:  set to true to cap the height and scroll inside the table
 {%- endcomment -%}
 {%- assign numeric = include.numeric | split: "," -%}
 {%- assign code = include.code | split: "," -%}
+{%- assign group_col = include.group -%}
+{%- assign colspan = include.rows.first.size -%}
+{%- if group_col -%}{%- assign colspan = colspan | minus: 1 -%}{%- endif -%}
+{%- assign current_group = "" -%}
 <div class="not-prose my-6 overflow-x-auto border border-base-300{% if include.scroll %} max-h-[36rem] overflow-y-auto{% endif %}">
 <table class="table table-sm"{% if include.id %} id="{{ include.id }}"{% endif %}>
 <thead class="sticky top-0 z-10 bg-base-200 text-copy-strong">
 <tr>
 {%- for pair in include.rows.first -%}
+{%- if pair[0] != group_col -%}
 <th class="align-bottom{% if numeric contains pair[0] %} text-right{% endif %}">{{ pair[0] | escape }}</th>
+{%- endif -%}
 {%- endfor -%}
 </tr>
 </thead>
 <tbody>
 {%- for row in include.rows -%}
+{%- if group_col and row[group_col] != current_group -%}
+{%- assign current_group = row[group_col] -%}
+{%- if current_group != "" and current_group -%}
+<tr class="bg-base-200/50"><th colspan="{{ colspan }}" scope="colgroup" class="font-medium italic text-copy-strong">{{ current_group | escape }}</th></tr>
+{%- endif -%}
+{%- endif -%}
 <tr>
 {%- for pair in row -%}
+{%- if pair[0] != group_col -%}
 <td class="align-top{% if numeric contains pair[0] %} text-right tabular-nums whitespace-nowrap{% endif %}{% if code contains pair[0] %} font-mono text-xs{% endif %}">{{ pair[1] | escape | newline_to_br }}</td>
+{%- endif -%}
 {%- endfor -%}
 </tr>
 {%- endfor -%}

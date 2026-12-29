@@ -1,0 +1,21 @@
+Group,Field,Type,Units/values,Description
+Case level,synthetic_case_id,String,ID,"Unique synthetic case identifier (four digits, e.g., 0001)."
+Case level,clinical_donor_case_id,String,ID,Identifier of the clinical case used as the donor. It is an opaque code and not the pseudonymous patient identifier.
+Case level,donor_source_modality,String,CTA,Modality of the donor image.
+Case level,centerline_file,String,VTP,Centerline geometry filename.
+Case level,mesh_file,String,VTP,Vascular surface mesh filename.
+Case level,image_file,String,NIfTI,Synthetic soft-tissue image filename.
+Case level,segmentation_file,String,NIfTI,Segmentation labelmap filename.
+Case level,image_dimensions,Integer[3],Voxels,Image volume dimensions.
+Case level,voxel_spacing,Float[3],mm,Physical voxel spacing.
+Case level,segmentation_volume,Float,mm³,Total segmented volume (sum over structures).
+Case level,surface_area,Float,mm²,Total surface area (sum over structures).
+Case level,creation_date,String,ISO 8601,Creation date and time.
+Case level,coordinate_system,Enum,RAS,Coordinate convention.
+Case level,spatial_units,String,mm,Spatial units.
+Case level,structures,Array,Records,"One record per labeled structure present in the case. Structures that are absent (e.g., an absent Pcom) are omitted."
+Structure level (each entry of structures),label_id,Integer,Index,TopBrain label index of the structure.
+Structure level (each entry of structures),anatomical_label,String,Vocabulary,"Name of the structure (e.g., BA, R-M1)."
+Structure level (each entry of structures),segmentation_label_value,Integer,Index,Integer value of the structure in the segmentation volume.
+Structure level (each entry of structures),segmentation_volume,Float,mm³,Segmented volume of the structure.
+Structure level (each entry of structures),surface_area,Float,mm²,Surface area of the structure.
