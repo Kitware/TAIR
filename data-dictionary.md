@@ -173,3 +173,11 @@ TAIR_Derivative_Products/
     │
     └── SYN_002/
 ```
+
+### Data dictionary {#derivative-data-dictionary}
+
+#### Data manifest fields
+
+Fields in `data_manifest.csv`.
+
+{% include data-table.html rows=site.data.derivative.manifest_fields code="Field" %}

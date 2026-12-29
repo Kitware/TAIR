@@ -167,13 +167,15 @@ dataset:
 
     resources:
       - label: Data organization and data dictionary
-        description: How the derivative dataset is organized into annotated patient data and synthetic 3D geometries.
+        description: How the derivative dataset is organized, and the fields in its data manifest.
         url: /clinical-data/data-dictionary/#derivative-dataset
         button_label: Open data dictionary
         icon: ri-file-list-3-line
         sections:
           - label: Data organization
             url: /clinical-data/data-dictionary/#derivative-data-organization
+          - label: Data dictionary
+            url: /clinical-data/data-dictionary/#derivative-data-dictionary
 
     citation:
       label: Cite the Derivative Dataset
