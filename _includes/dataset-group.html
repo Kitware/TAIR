@@ -22,14 +22,14 @@
 
   {% if group.download or group.resources or group.citation %}
     {% assign tabs_name = group_id | append: "-tabs" %}
-    <div role="tablist" aria-label="{{ group.title | escape }} options" class="tabs tabs-lift border-t border-base-300 bg-base-200/60 px-3 pt-8 pb-3">
+    <div role="tablist" aria-label="{{ group.title | escape }} options" class="tabs tabs-lift border-t border-base-300 bg-base-200/60 p-5">
       {% if group.download %}
         <label class="tab me-1 h-11 gap-2 bg-base-300/50 px-3 text-sm font-semibold sm:me-1.5 sm:px-4 sm:text-base text-base-content/80 transition-colors [--tab-bg:var(--color-base-100)] [--tab-border-color:var(--color-base-300)] hover:bg-base-300 hover:text-copy-strong has-checked:bg-base-100 has-checked:text-copy-strong">
           <input type="radio" name="{{ tabs_name }}" aria-label="Download" checked>
           <i class="ri-download-line hidden text-lg sm:inline-block" aria-hidden="true"></i>
           Download
         </label>
-        <div class="tab-content border-base-300 bg-base-100 p-4 sm:p-5" role="tabpanel">
+        <div class="tab-content border-base-300 bg-base-100 p-4" role="tabpanel">
           <div class="grid gap-6{% if group.advanced %} lg:grid-cols-2{% endif %}">
             <div class="flex flex-col border border-base-300 bg-base-100 p-6">
               <div class="flex items-center gap-3">
@@ -109,7 +109,7 @@
           <i class="ri-book-2-line hidden text-lg sm:inline-block" aria-hidden="true"></i>
           Resources
         </label>
-        <div class="tab-content border-base-300 bg-base-100 p-4 sm:p-5" role="tabpanel">
+        <div class="tab-content border-base-300 bg-base-100 p-4" role="tabpanel">
           <div class="grid gap-6{% if group.resources.size > 1 %} md:grid-cols-2{% endif %}">
             {% for resource in group.resources %}
               <article class="flex flex-col border border-base-300 bg-base-100 p-6">
@@ -170,7 +170,7 @@
           <i class="ri-double-quotes-l hidden text-lg sm:inline-block" aria-hidden="true"></i>
           {{ group.citation.tab_label | default: "Cite the dataset" | escape }}
         </label>
-        <div class="tab-content border-base-300 bg-base-100 p-4 sm:p-5" role="tabpanel">
+        <div class="tab-content border-base-300 bg-base-100 p-4" role="tabpanel">
           {% include citation-code.html citation=group.citation %}
         </div>
       {% endif %}
