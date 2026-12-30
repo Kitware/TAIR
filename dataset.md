@@ -49,7 +49,7 @@ dataset:
     - label: Created
       value: November 13, 2026
     - label: Last update
-      value: November 13, 2026
+      value: December 30, 2026
     - label: Data utilization
       value: Usage report
       url: /usage/
@@ -147,7 +147,7 @@ dataset:
     download:
       label: Download
       info: 86.3 GB | .zip
-      url: "https://example.com/tair-derivative-data.zip"
+      url: "https://multimodal-imaging-for-cerebrovascular-disease.s3.us-east-1.amazonaws.com/tair-derivative.zip"
       icon: ri-download-line
       more_label: Command line & data dictionary
       description: The complete derivative dataset as a single archive.
@@ -162,7 +162,7 @@ dataset:
         - text: Install the <a href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html">AWS CLI</a>.<br><em class="text-xs">No AWS account is required</em>.
         - text: Run the command below to download the data
       command: >-
-        aws s3 cp s3://example-bucket/tair-derivative-data.zip . --no-sign-request
+        aws s3 cp s3://multimodal-imaging-for-cerebrovascular-disease/tair-derivative.zip . --no-sign-request
       note: Please ensure sufficient disk space when downloading.
 
     resources:
