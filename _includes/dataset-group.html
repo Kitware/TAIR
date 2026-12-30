@@ -29,11 +29,11 @@
           <i class="ri-download-line hidden text-lg sm:inline-block" aria-hidden="true"></i>
           Download
         </label>
-        <div class="tab-content border-base-300 bg-base-100 p-4" role="tabpanel">
-          <div class="grid gap-6{% if group.advanced %} lg:grid-cols-2{% endif %}">
-            <div class="flex flex-col border border-base-300 bg-base-100 p-6">
+        <div class="tab-content border-base-300 bg-base-100 p-5 sm:p-6" role="tabpanel">
+          <div class="grid gap-8{% if group.advanced %} lg:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-base-300{% endif %}">
+            <div class="flex flex-col{% if group.advanced %} lg:pr-8{% endif %}">
               <div class="flex items-center gap-3">
-                <span class="flex size-10 shrink-0 items-center justify-center bg-primary/10 text-primary"><i class="ri-archive-line text-xl" aria-hidden="true"></i></span>
+                <i class="ri-archive-line shrink-0 text-2xl text-primary" aria-hidden="true"></i>
                 <div>
                   {% if group.advanced %}<p class="font-mono text-xs uppercase tracking-ui text-eyebrow">Option 1 – In your browser</p>{% endif %}
                   <h3 class="text-base font-semibold leading-snug text-copy-strong">Download the full archive</h3>
@@ -41,9 +41,9 @@
               </div>
               <p class="mt-4 text-sm">{{ group.download.description | default: "The complete dataset as a single file." | escape }}</p>
               {% if group.download.facts %}
-                <dl class="mt-4 grid grid-cols-2 gap-3">
+                <dl class="mt-4 flex gap-10">
                   {% for fact in group.download.facts %}
-                    <div class="border border-base-300 px-3 py-2">
+                    <div>
                       <dt class="text-xs uppercase tracking-ui text-eyebrow">{{ fact.label | escape }}</dt>
                       <dd class="mt-0.5 font-mono text-sm text-copy-strong">{{ fact.value | escape }}</dd>
                     </div>
@@ -65,9 +65,9 @@
             </div>
 
             {% if group.advanced %}
-              <div class="flex flex-col border border-base-300 bg-base-100 p-6">
+              <div class="flex flex-col border-t border-base-300 pt-8 lg:border-t-0 lg:pl-8 lg:pt-0">
                 <div class="flex items-center gap-3">
-                  <span class="flex size-10 shrink-0 items-center justify-center bg-secondary/10 text-secondary"><i class="ri-terminal-box-line text-xl" aria-hidden="true"></i></span>
+                  <i class="ri-terminal-box-line shrink-0 text-2xl text-secondary" aria-hidden="true"></i>
                   <div>
                     <p class="font-mono text-xs uppercase tracking-ui text-eyebrow">Option 2 – Command line</p>
                     <h3 class="text-base font-semibold leading-snug text-copy-strong">{{ group.advanced.title | default: "Download with the AWS CLI" | escape }}</h3>
@@ -109,21 +109,21 @@
           <i class="ri-book-2-line hidden text-lg sm:inline-block" aria-hidden="true"></i>
           Resources
         </label>
-        <div class="tab-content border-base-300 bg-base-100 p-4" role="tabpanel">
-          <div class="grid gap-6{% if group.resources.size > 1 %} md:grid-cols-2{% endif %}">
+        <div class="tab-content border-base-300 bg-base-100 p-5 sm:p-6" role="tabpanel">
+          <div class="grid gap-8{% if group.resources.size > 1 %} md:grid-cols-2 md:gap-0 md:divide-x md:divide-base-300{% endif %}">
             {% for resource in group.resources %}
-              <article class="flex flex-col border border-base-300 bg-base-100 p-6">
+              <article class="flex flex-col{% if group.resources.size > 1 %}{% if forloop.first %} md:pr-8{% else %} border-t border-base-300 pt-8 md:border-t-0 md:pl-8 md:pt-0{% endif %}{% endif %}">
                 <div class="flex items-center gap-3">
-                  <span class="flex size-10 shrink-0 items-center justify-center bg-secondary/10 text-secondary"><i class="{{ resource.icon | default: 'ri-file-line' }} text-xl" aria-hidden="true"></i></span>
+                  <i class="{{ resource.icon | default: 'ri-file-line' }} shrink-0 text-2xl text-secondary" aria-hidden="true"></i>
                   <h3 class="text-base font-semibold leading-snug text-copy-strong">{{ resource.label | escape }}</h3>
                 </div>
                 {% if resource.description %}
                   <p class="mt-4 text-sm">{{ resource.description | escape }}</p>
                 {% endif %}
                 {% if resource.meta %}
-                  <ul class="mt-4 flex flex-wrap gap-2" aria-label="Details">
+                  <ul class="mt-4 space-y-1.5" aria-label="Details">
                     {% for item in resource.meta %}
-                      <li class="border border-base-300 px-2.5 py-1 text-xs text-copy-strong">{{ item | escape }}</li>
+                      <li class="flex items-center gap-2 text-sm text-copy-strong"><i class="ri-check-line text-primary" aria-hidden="true"></i>{{ item | escape }}</li>
                     {% endfor %}
                   </ul>
                 {% endif %}
@@ -149,13 +149,13 @@
 
           {% assign help = group.help | default: include.help %}
           {% if help %}
-            <div class="mt-6 flex flex-col gap-4 bg-ink-950 p-6 text-white md:flex-row md:items-center">
-              <span class="flex size-10 shrink-0 items-center justify-center bg-white/10"><i class="ri-question-answer-line text-xl" aria-hidden="true"></i></span>
-              <div class="flex-grow">
-                <h3 class="text-base font-semibold leading-snug">{{ help.title | escape }}</h3>
-                <p class="mt-1 text-sm text-white/75">{{ help.text | escape }}</p>
-              </div>
-              <a class="btn btn-primary shrink-0 rounded-none text-primary-content" href="mailto:{{ help.email }}">
+            <div class="mt-8 flex flex-col gap-3 border-t border-base-300 pt-6 md:flex-row md:items-center md:gap-4">
+              <i class="ri-question-answer-line hidden shrink-0 text-2xl text-secondary md:block" aria-hidden="true"></i>
+              <p class="flex-grow text-sm">
+                <strong class="font-semibold text-copy-strong">{{ help.title | escape }}</strong>
+                {{ help.text | escape }}
+              </p>
+              <a class="btn btn-outline btn-secondary shrink-0 rounded-none" href="mailto:{{ help.email }}">
                 <i class="ri-mail-line text-lg" aria-hidden="true"></i>
                 {{ help.email }}
               </a>
@@ -170,7 +170,7 @@
           <i class="ri-double-quotes-l hidden text-lg sm:inline-block" aria-hidden="true"></i>
           {{ group.citation.tab_label | default: "Cite the dataset" | escape }}
         </label>
-        <div class="tab-content border-base-300 bg-base-100 p-4" role="tabpanel">
+        <div class="tab-content border-base-300 bg-base-100 p-5 sm:p-6" role="tabpanel">
           {% include citation-code.html citation=group.citation %}
         </div>
       {% endif %}
