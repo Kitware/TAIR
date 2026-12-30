@@ -146,14 +146,14 @@ dataset:
     # PLACEHOLDER: sample download and links. Replace with real values before merging.
     download:
       label: Download
-      info: XX GB | .zip
+      info: 86.3 GB | .zip
       url: "https://example.com/tair-derivative-data.zip"
       icon: ri-download-line
       more_label: Command line & data dictionary
       description: The complete derivative dataset as a single archive.
       facts:
         - label: Size
-          value: XX GB
+          value: 86.3 GB
         - label: Format
           value: .zip
 

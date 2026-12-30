@@ -139,7 +139,9 @@ The TAIR derivative products dataset contains (1) fluoroscopy images with anatom
 
 ### Data organization {#derivative-data-organization}
 
-The dataset is organized into three top-level collections: fluoroscopy annotations, CTA/MRA segmentations, and independently generated synthetic vascular geometries. The fluoroscopy and CTA/MRA collections are each organized by patient ID. Each fluoroscopy patient directory holds one subdirectory per imaging plane with the annotation and visualization videos, contrast injection annotations, and metadata. Each CTA/MRA patient directory holds the defaced source image, the vessel segmentation labelmap, the vessel centerlines (one file per connected component of the vessel tree), the surface mesh, and a metadata file. Not every patient has both fluoroscopy and CTA/MRA data. Patient IDs are shared across the two collections, so data from the same patient can be linked, and the data manifest lists which modalities are available for each patient. Each synthetic case directory contains the synthetic image, segmentation, centerlines, surface mesh, and metadata.
+*Organization as of December 30, 2026.*
+
+The dataset is organized into four top-level collections: fluoroscopy annotations, CTA/MRA segmentations, independently generated synthetic vascular geometries, and synthetic geometries with added pathology. The fluoroscopy and CTA/MRA collections are each organized by patient ID. Each fluoroscopy patient directory holds one subdirectory per imaging plane with the annotation and visualization videos, contrast injection annotations, and metadata. Each CTA/MRA patient directory holds the defaced source image, the vessel segmentation labelmap, the vessel centerlines (one file per connected component of the vessel tree), the surface mesh, and a metadata file. Not every patient has both fluoroscopy and CTA/MRA data. Patient IDs are shared across the two collections, so data from the same patient can be linked, and the data manifest lists which modalities are available for each patient. Each synthetic case directory contains the synthetic image, segmentation, centerlines, surface mesh, abdomen image, full-body mesh and centerlines, and metadata. Each pathology directory holds a synthetic case with an added pathology, named by case ID and pathology type, with its image, segmentation, centerlines, surface mesh, and metadata.
 
 ```text
 TAIR_Derivative_Products/
@@ -171,14 +173,27 @@ TAIR_Derivative_Products/
 │   ├── <PATIENT_ID>/
 │   └── ...
 │
-└── synthetic_3d_geometries/
-    ├── synthetic_<SYNTHETIC_CASE_ID>/
-    │   ├── synthetic_<SYNTHETIC_CASE_ID>_centerlines.vtp
-    │   ├── synthetic_<SYNTHETIC_CASE_ID>_mesh.vtp
-    │   ├── synthetic_<SYNTHETIC_CASE_ID>_image.nii.gz
-    │   ├── synthetic_<SYNTHETIC_CASE_ID>_segmentation.nii.gz
+├── synthetic_3d_geometries/
+│   ├── synthetic_<SYNTHETIC_CASE_ID>/
+│   │   ├── synthetic_<SYNTHETIC_CASE_ID>_centerlines.vtp
+│   │   ├── synthetic_<SYNTHETIC_CASE_ID>_mesh.vtp
+│   │   ├── synthetic_<SYNTHETIC_CASE_ID>_image.nii.gz
+│   │   ├── synthetic_<SYNTHETIC_CASE_ID>_segmentation.nii.gz
+│   │   ├── synthetic_<SYNTHETIC_CASE_ID>_abdomen.nii.gz
+│   │   ├── synthetic_<SYNTHETIC_CASE_ID>_mesh_fullbody.nii.gz
+│   │   ├── synthetic_<SYNTHETIC_CASE_ID>_centerlines_fullbody.nii.gz
+│   │   └── metadata.json
+│   ├── synthetic_<SYNTHETIC_CASE_ID>/
+│   └── ...
+│
+└── synthetic_3d_pathology/
+    ├── synthetic_<SYNTHETIC_CASE_ID>_<PATHOLOGY_TYPE>/
+    │   ├── synthetic_<SYNTHETIC_CASE_ID>_<PATHOLOGY_TYPE>_centerlines.vtp
+    │   ├── synthetic_<SYNTHETIC_CASE_ID>_<PATHOLOGY_TYPE>_mesh.vtp
+    │   ├── synthetic_<SYNTHETIC_CASE_ID>_<PATHOLOGY_TYPE>_image.nii.gz
+    │   ├── synthetic_<SYNTHETIC_CASE_ID>_<PATHOLOGY_TYPE>_segmentation.nii.gz
     │   └── metadata.json
-    ├── synthetic_<SYNTHETIC_CASE_ID>/
+    ├── synthetic_<SYNTHETIC_CASE_ID>_<PATHOLOGY_TYPE>/
     └── ...
 ```
 
