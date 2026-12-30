@@ -22,7 +22,7 @@
 
   {% if group.download or group.resources or group.citation %}
     {% assign tabs_name = group_id | append: "-tabs" %}
-    <div role="tablist" aria-label="{{ group.title | escape }} options" class="tabs tabs-lift border-t border-base-300 bg-base-200/60 px-3 pt-4 pb-3">
+    <div role="tablist" aria-label="{{ group.title | escape }} options" class="tabs tabs-lift border-t border-base-300 bg-base-200/60 px-3 pt-8 pb-3">
       {% if group.download %}
         <label class="tab me-1 h-11 gap-2 bg-base-300/50 px-3 text-sm font-semibold sm:me-1.5 sm:px-4 sm:text-base text-base-content/80 transition-colors [--tab-bg:var(--color-base-100)] [--tab-border-color:var(--color-base-300)] hover:bg-base-300 hover:text-copy-strong has-checked:bg-base-100 has-checked:text-copy-strong">
           <input type="radio" name="{{ tabs_name }}" aria-label="Download" checked>
