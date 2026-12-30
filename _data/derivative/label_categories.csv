@@ -1,0 +1,7 @@
+Category,Example labels,Applicable products
+Anatomy,"Vessel lumen, vessel wall, vessel bifurcation",All products
+Vessel identity,"Left/right internal carotid artery, basilar artery",Where applicable
+Pathology,"Stenosis, aneurysm, occlusion",All products
+Interventional devices,"Catheter, catheter tip, guidewire",Fluoroscopy
+Surrounding tissue,"Bone, muscle, brain tissue",Segmentation and synthetic 3D
+Landmarks,"Branch origin, vessel endpoint",All products

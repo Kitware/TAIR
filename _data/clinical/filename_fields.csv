@@ -1,0 +1,11 @@
+Field,Type,Units/values,Description
+<patient_id>,String,Five digits with leading zeros,Top-level folder name. Join to patient_id in manifest.csv.
+<plane>,String,"A, B, C",FLUORO subfolder and part of the clip key. Anatomical view mapping is undocumented.
+<label>,String,"A1, B1, title",FLUORO filename token preceding the take. The producer’s code meanings are undocumented.
+<take>,String,"t00, t01",FLUORO filename token following the clip label. Timing and acquisition semantics are undocumented.
+masked,Literal,masked,FLUORO processing tag. The masking method is undocumented.
+Variant suffix,String/absent,"Base video has no suffix. roadmap, unlabeled, WC2, WC5, WC22, WC23, WC35, WC50, ocr.",Distinguishes video variants and the OCR sidecar. WC parameters and units are undocumented.
+<scan_code>,String,"CTA, MRA. H, N, HN.","Scan modality and region. Inferred expansions are CT angiography, MR angiography, head, neck, and head and neck."
+defaced,Literal,defaced,Scan processing tag. The defacing method is undocumented.
+_2,String/absent,_2 observed for CTA-H,Distinguishes an additional file with the same scan code for one patient.
+Extension,String,".nii.gz (gzip compressed), .nii (uncompressed)",NIfTI scan file format and compression.

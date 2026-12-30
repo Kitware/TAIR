@@ -5,7 +5,7 @@ layout: default
 <section class="bg-ink-950 text-white">
   <div class="mx-auto w-full max-w-7xl px-6 py-16 lg:px-0 lg:py-20">
     {% if page.dataset.subheadline %}
-      <p class="font-mono text-sm uppercase tracking-section text-accent">
+      <p class="font-mono text-sm uppercase tracking-section text-white/60">
         {{ page.dataset.subheadline | escape }}
       </p>
     {% endif %}
@@ -38,26 +38,53 @@ layout: default
         </section>
       {% endif %}
 
-      {% if page.dataset.sections %}
-        <div class="space-y-8">
-          {% for dataset_section in page.dataset.sections %}
-            <div class="border-l border-t border-base-300 shadow-card">
-              {% include dataset-card.html dataset=dataset_section index=forloop.index %}
-            </div>
-          {% endfor %}
-        </div>
+      {% if page.dataset.terms %}
+        <details id="{{ page.dataset.terms.id | default: 'terms-of-use' }}" class="group scroll-mt-6 border border-base-300 border-l-4 border-l-warning bg-base-100 shadow-card" data-terms>
+          <summary class="flex cursor-pointer select-none list-none items-center gap-2 px-6 py-6 transition-colors hover:bg-base-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-secondary [&::-webkit-details-marker]:hidden">
+            <i class="ri-shield-user-line text-xl text-warning" aria-hidden="true"></i>
+            <h2 class="flex-grow text-xl font-medium text-copy-strong">
+              {{ page.dataset.terms.title | default: "Terms of use" | escape }}
+            </h2>
+            <span class="flex items-center gap-1 text-sm font-medium text-secondary" aria-hidden="true">
+              <span class="group-open:hidden">Show</span>
+              <span class="hidden group-open:inline">Hide</span>
+              <i class="ri-arrow-down-s-line text-2xl transition-transform group-open:rotate-180"></i>
+            </span>
+          </summary>
+          <div class="px-6 pb-9">
+            <p class="text-copy-strong">{{ page.dataset.terms.intro }}</p>
+            <ul class="mt-4 list-disc space-y-3 pl-6">
+              {% for item in page.dataset.terms.items %}
+                <li><strong class="text-copy-strong">{{ item.label | escape }}:</strong> {{ item.text }}</li>
+              {% endfor %}
+            </ul>
+            {% if page.dataset.terms.closing %}
+              <p class="mt-6 text-sm">{{ page.dataset.terms.closing }}</p>
+            {% endif %}
+          </div>
+        </details>
+        <script>
+          (function () {
+            var terms = document.querySelector("[data-terms]");
+            function openFromHash() {
+              if (terms && location.hash === "#" + terms.id) terms.open = true;
+            }
+            openFromHash();
+            window.addEventListener("hashchange", openFromHash);
+            document.addEventListener("click", function (event) {
+              var link = event.target.closest('a[href="#' + terms.id + '"]');
+              if (link) terms.open = true;
+            });
+          })();
+        </script>
       {% endif %}
 
-      {% if page.dataset.citation %}
-        <section class="bg-contact p-6 text-white lg:p-9 shadow-card">
-          <h2 class="text-lg font-bold">
-            {{ page.dataset.citation.label | default: "Cite the dataset" | escape }}
-          </h2>
-          <div class="mt-6">
-            {% include citation-code.html citation=page.dataset.citation %}
-          </div>
-        </section>
-      {% endif %}
+      {% for group_key in page.dataset.groups %}
+        {% assign group = page.dataset[group_key] %}
+        {% if group %}
+          {% include dataset-group.html group=group terms=page.dataset.terms help=page.dataset.help %}
+        {% endif %}
+      {% endfor %}
 
       {% if page.dataset.contributors %}
         <section class="border border-base-300 bg-base-100 px-6 py-9 shadow-card">
@@ -75,61 +102,54 @@ layout: default
 
     <aside class="min-w-0 order-first lg:order-none" aria-label="Dataset information">
       <div class="lg:sticky lg:top-6">
-        {% if page.dataset.download %}
-          <a
-            class="btn btn-primary w-full justify-start rounded-none text-primary-content items-center"
-            href="{{ page.dataset.download.url }}"
-            rel="nofollow"
-          >
-            {% if page.dataset.download.icon %}
-              <i class="{{ page.dataset.download.icon }} text-lg" aria-hidden="true"></i>
-            {% endif %}
-            <span class="flex flex-grow items-center justify-between">
-              <span>{{ page.dataset.download.label }}</span>
-              <span class="text-xs opacity-70">{{ page.dataset.download.info }}</span>
-            </span>
-          </a>
-        {% endif %}
-
-        {% if page.dataset.advanced %}
-          <div class="card card-sm bg-base-100 border border-base-300 mt-4">
-            <div class="card-body">
-              <h2 class="card-title text-sm">{{ page.dataset.advanced.title | default: "Download via the command line" | escape }}</h2>
-              <ol class="list-decimal pl-6">
-                {% for step in page.dataset.advanced.steps %}
-                  <li>{{ step.text }}</li>
-                {% endfor %}
-              </ol>
-              <div class="group relative border border-white/35 bg-ink-950 mt-2">
-                <button
-                  class="hidden group-hover:block btn btn-ghost btn-sm absolute inset-y-1 right-1 z-10 rounded-none text-white hover:bg-white/10 backdrop-blur-xs"
-                  type="button"
-                  data-copy-button
-                  data-copy-success="Copied!"
-                  aria-label="Copy command"
-                >
-                  <i class="ri-file-copy-line text-lg" data-copy-icon aria-hidden="true"></i>
-                  <span data-copy-label>
-                    Copy
-                  </span>
-                </button>
-
-                <pre class="overflow-x-auto p-3 pr-28 font-mono text-xs leading-normal text-white/80"><code data-copy-source>{{- page.dataset.advanced.command | escape -}}</code></pre>
-              </div>
-              <small class="text-xs text-center">{{ page.dataset.advanced.note }}</small>
+        {% assign has_download = false %}
+        {% for group_key in page.dataset.groups %}
+          {% assign group = page.dataset[group_key] %}
+          {% if group.download %}
+            {% assign has_download = true %}
+            <div class="{% unless forloop.first %}mt-3{% endunless %}">
+              <a
+                class="btn btn-primary h-auto w-full justify-start gap-3 rounded-none px-4 py-2.5 text-primary-content"
+                href="{{ group.download.url }}"
+                rel="nofollow"
+              >
+                {% if group.download.icon %}
+                  <i class="{{ group.download.icon }} text-xl" aria-hidden="true"></i>
+                {% endif %}
+                <span class="flex flex-col items-start text-left leading-tight">
+                  <span>{{ group.title | escape }}</span>
+                  <span class="mt-0.5 text-xs font-normal opacity-80">{{ group.download.info }}</span>
+                </span>
+              </a>
+              {% if group.download.more_label %}
+                <a class="btn btn-ghost btn-xs mt-1 h-auto min-h-0 w-full justify-between gap-2 rounded-none border-0 px-4 py-2 text-left text-xs font-medium text-secondary no-underline hover:bg-base-100" href="#{{ group.id }}">
+                  <span>{{ group.download.more_label | escape }}</span>
+                  <i class="ri-arrow-down-line text-sm" aria-hidden="true"></i>
+                </a>
+              {% endif %}
             </div>
-          </div>
+          {% endif %}
+        {% endfor %}
+
+        {% if has_download and page.dataset.terms %}
+          <p class="mt-2 px-4 text-xs text-base-content/70">
+            By downloading, you agree to the <a href="#{{ page.dataset.terms.id | default: 'terms-of-use' }}">{{ page.dataset.terms.title | default: "Terms of use" | escape }}</a>.
+          </p>
         {% endif %}
 
         {% if page.dataset.metadata %}
-          <dl class="mt-3 divide-y divide-base-300 border-y border-base-300">
+          <dl class="{% if has_download %}mt-4 {% endif %}divide-y divide-base-300 border-y border-base-300">
             {% for item in page.dataset.metadata %}
               <div class="px-4 py-4">
                 <dt class="text-xs font-medium uppercase tracking-ui text-base-content/60">
                   {{ item.label }}
                 </dt>
                 <dd class="mt-1 text-sm font-semibold text-copy-strong">
-                  {{ item.value }}
+                  {% if item.url %}
+                    <a href="{{ item.url | relative_url }}">{{ item.value }}</a>
+                  {% else %}
+                    {{ item.value }}
+                  {% endif %}
                 </dd>
               </div>
             {% endfor %}

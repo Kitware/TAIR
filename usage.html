@@ -1,0 +1,156 @@
+---
+layout: default
+header_mode: static
+title: Data Utilization | TAIR
+description: Download statistics for the TAIR clinical dataset.
+permalink: /usage/
+---
+{% assign usage = site.data.usage %}
+{% assign bar_track = "display:block;height:6px;margin-top:6px;background:var(--color-base-300);" %}
+{% assign bar_fill = "display:block;height:100%;background:var(--color-primary);" %}
+
+<section class="bg-ink-950 text-white">
+  <div class="mx-auto w-full max-w-7xl px-6 py-16 lg:px-0 lg:py-20">
+    <p class="font-mono text-sm uppercase tracking-section text-accent">Clinical data utilization</p>
+    <h1 class="mt-4 max-w-data-heading text-4xl font-bold leading-normal text-white">
+      Multimodal Imaging Dataset for Cerebrovascular Disease
+    </h1>
+    <p class="mt-5 max-w-data-copy text-lg leading-normal text-white/70">
+      Public downloads from {{ usage.period.start | date: "%B %-d, %Y" }}
+      to {{ usage.period.end | date: "%B %-d, %Y" }} (UTC). Updated monthly.
+    </p>
+  </div>
+</section>
+
+<section class="bg-base-200 py-12 lg:py-20">
+  <div class="mx-auto w-full max-w-7xl space-y-8 px-6 lg:px-0">
+
+    {% capture requests %}{% include number.html n=usage.totals.requests %}{% endcapture %}
+    {% capture files %}{% include number.html n=usage.totals.files_accessed %}{% endcapture %}
+    {% capture data_transferred %}{{ usage.totals.tb_transferred }} TB{% endcapture %}
+    <dl class="grid gap-6 md:grid-cols-3 lg:grid-cols-5">
+      {% include usage-stat.html label="Data transferred" value=data_transferred
+         note="Downloads plus copies into other AWS accounts" %}
+      {% include usage-stat.html label="Unique networks" value=usage.totals.networks
+         note="Reach proxy; not individual users" %}
+      {% include usage-stat.html label="Countries reached" value=usage.totals.countries
+         note="Approximate IP geolocation" %}
+      {% include usage-stat.html label="Files accessed" value=files
+         note="Distinct files downloaded on their own" %}
+      {% include usage-stat.html label="Full downloads" value=usage.totals.full_dataset_downloads
+         note="Complete downloads or copies of the dataset archive" %}
+    </dl>
+
+    <div class="grid gap-8 md:grid-cols-2">
+      <div class="space-y-8">
+      {% comment %} Placeholder for a bar chart. {% endcomment %}
+      {% assign interval = usage.activity.interval %}
+      <section class="border border-base-300 bg-base-100 px-6 py-9 shadow-card">
+        <h2 class="text-xl font-medium text-copy-strong">{% if interval == "week" %}Weekly{% else %}Monthly{% endif %} activity</h2>
+        <p class="mt-2 text-sm text-base-content/60">
+          Data transferred by {% if interval == "week" %}week (Monday to Sunday){% else %}month{% endif %}, UTC
+        </p>
+        <ul class="mt-6 space-y-2">
+          {% assign has_partial = false %}
+          {% for row in usage.activity.periods %}
+            {% if row.partial %}{% assign has_partial = true %}{% endif %}
+            <li>
+              <div class="flex justify-between gap-6 text-sm">
+                <span class="text-copy-strong">
+                  {% if interval == "week" %}
+                    {{ row.start | date: "%b %-d" }} – {{ row.end | date: "%b %-d, %Y" }}
+                  {%- else -%}
+                    {{ row.start | date: "%B %Y" }}
+                  {%- endif -%}
+                  {%- if row.partial %}*{% endif %}
+                </span>
+                <span class="font-medium">{{ row.gb_transferred }} GB</span>
+              </div>
+              <i style="{{ bar_track }}"><em style="{{ bar_fill }}width:{{ row.percent_of_top }}%"></em></i>
+            </li>
+          {% endfor %}
+        </ul>
+        {% if has_partial %}
+          <p class="mt-6 text-xs text-base-content/60">
+            * Partial {{ interval }}: download logging began on {{ usage.period.start | date: "%B %-d, %Y" }},
+            and these figures run to {{ usage.period.end | date: "%B %-d, %Y" }}.
+          </p>
+        {% endif %}
+      </section>
+
+      <section class="border border-base-300 bg-base-100 px-6 py-9 shadow-card">
+        <h2 class="text-xl font-medium text-copy-strong">Downloads by modality</h2>
+        <p class="mt-2 text-sm text-base-content/60">Data transferred by individual file downloads</p>
+        <ul class="mt-6 space-y-4">
+          {% for modality in usage.modalities %}
+            <li>
+              <div class="flex justify-between gap-6 text-sm">
+                <span class="text-copy-strong">{{ modality.name }}</span>
+                <span class="font-medium">{{ modality.gb_transferred }} GB · {{ modality.percent_of_total }}%</span>
+              </div>
+              <i style="{{ bar_track }}"><em style="{{ bar_fill }}width:{{ modality.percent_of_top }}%"></em></i>
+              <p class="mt-1 text-xs text-base-content/60">
+                {{ modality.networks }} networks · {% include number.html n=modality.files %} files
+              </p>
+            </li>
+          {% endfor %}
+        </ul>
+        <p class="mt-6 text-xs text-base-content/60">
+          Downloads of the complete dataset archive include every modality and are not shown here.
+        </p>
+      </section>
+      </div>
+
+      {% comment %} Placeholder for a map. {% endcomment %}
+      <section class="border border-base-300 bg-base-100 px-6 py-9 shadow-card">
+        <h2 class="text-xl font-medium text-copy-strong">Top countries</h2>
+        <p class="mt-2 text-sm text-base-content/60">Data transferred</p>
+        <ul class="mt-6 space-y-2">
+          {% for country in usage.countries limit: 10 %}
+            <li>
+              <div class="flex justify-between gap-6 text-sm">
+                <span class="text-copy-strong">{{ country.name }}</span>
+                <span class="font-medium">{{ country.gb_transferred }} GB</span>
+              </div>
+              <i style="{{ bar_track }}"><em style="{{ bar_fill }}width:{{ country.percent_of_top }}%"></em></i>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+
+    <section class="text-sm">
+      <h2 class="font-medium uppercase text-base-content">About these figures</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-6">
+        <li>
+          Counts public (anonymous) requests, plus copies of data directly into other AWS accounts' storage,
+          which count toward data transferred and full downloads.
+        </li>
+        <li>
+          There were {{ requests }} successful GET requests (HTTP 200 and 206). This is not a download
+          count: download tools usually fetch large files in many pieces of about 8&nbsp;MB, so one complete
+          download of the dataset archive takes about 8,400 requests, and retried pieces are counted too.
+        </li>
+        <li>
+          A network is a block of neighbouring IP addresses (IPv4 /24 or IPv6 /64). Networks approximate
+          distinct downloaders; they are not a count of people.
+        </li>
+        <li>
+          Locations are estimated from IP addresses and are generally accurate at country level. Downloads
+          through VPNs, proxies or cloud services are not attributed to a country, because their apparent
+          location reflects the provider rather than the user. Location indicates where data was downloaded, not users'
+          institutions or nationality.
+          {% for credit in usage.attribution %}
+            <a class="link" href="{{ credit.url }}">{{ credit.name }}</a>.
+          {% endfor %}
+        </li>
+        <li>
+          A full download is a network that downloaded the complete dataset archive, possibly over
+          several attempts, or an AWS account that copied the archive directly into its own storage.
+        </li>
+        <li>Download logging is best effort, so a small fraction of requests may be missing.</li>
+        <li>Generated {{ usage.generated | date: "%B %-d, %Y" }}.</li>
+      </ul>
+    </section>
+  </div>
+</section>

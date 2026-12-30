@@ -1,0 +1,11 @@
+{%- comment -%}
+  Formats a whole number with thousands separators: {% include number.html n=26085 %} -> 26,085
+{%- endcomment -%}
+{%- assign digits = include.n | round | append: "" | split: "" | reverse -%}
+{%- capture reversed -%}
+  {%- for digit in digits -%}
+    {%- assign position = forloop.index0 | modulo: 3 -%}
+    {%- if forloop.index0 > 0 and position == 0 -%},{%- endif -%}{{ digit }}
+  {%- endfor -%}
+{%- endcapture -%}
+{{- reversed | split: "" | reverse | join: "" -}}

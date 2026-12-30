@@ -1,0 +1,405 @@
+{
+  "schema_version": 2,
+  "generated": "2026-12-21",
+  "period": {
+    "start": "2026-11-17",
+    "end": "2026-12-20"
+  },
+  "totals": {
+    "requests": 84802,
+    "tb_transferred": 2.14,
+    "networks": 214,
+    "countries": 36,
+    "files_accessed": 2131,
+    "full_dataset_downloads": 17,
+    "duplicate_records_removed": 11
+  },
+  "activity": {
+    "interval": "week",
+    "periods": [
+      {
+        "start": "2026-11-16",
+        "end": "2026-11-22",
+        "requests": 4639,
+        "gb_transferred": 256.6,
+        "networks": 47,
+        "percent_of_top": 42.9,
+        "partial": true
+      },
+      {
+        "start": "2026-11-23",
+        "end": "2026-11-29",
+        "requests": 21265,
+        "gb_transferred": 441.5,
+        "networks": 46,
+        "percent_of_top": 73.8,
+        "partial": false
+      },
+      {
+        "start": "2026-11-30",
+        "end": "2026-12-06",
+        "requests": 5911,
+        "gb_transferred": 331.6,
+        "networks": 58,
+        "percent_of_top": 55.4,
+        "partial": false
+      },
+      {
+        "start": "2026-12-07",
+        "end": "2026-12-13",
+        "requests": 35799,
+        "gb_transferred": 598.0,
+        "networks": 44,
+        "percent_of_top": 100.0,
+        "partial": false
+      },
+      {
+        "start": "2026-12-14",
+        "end": "2026-12-20",
+        "requests": 17188,
+        "gb_transferred": 510.8,
+        "networks": 48,
+        "percent_of_top": 85.4,
+        "partial": false
+      }
+    ]
+  },
+  "modalities": [
+    {
+      "name": "CTA",
+      "files": 580,
+      "gb_transferred": 442.9,
+      "networks": 64,
+      "percent_of_total": 67,
+      "percent_of_top": 100.0
+    },
+    {
+      "name": "Fluoroscopy",
+      "files": 1529,
+      "gb_transferred": 211.0,
+      "networks": 79,
+      "percent_of_total": 32,
+      "percent_of_top": 47.6
+    },
+    {
+      "name": "MRA",
+      "files": 20,
+      "gb_transferred": 5.8,
+      "networks": 21,
+      "percent_of_total": 1,
+      "percent_of_top": 1.3
+    }
+  ],
+  "countries": [
+    {
+      "code": "US",
+      "name": "United States",
+      "requests": 44747,
+      "gb_transferred": 960.9,
+      "networks": 68,
+      "percent_of_top": 100.0
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "requests": 2511,
+      "gb_transferred": 168.2,
+      "networks": 9,
+      "percent_of_top": 17.5
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "requests": 767,
+      "gb_transferred": 163.7,
+      "networks": 5,
+      "percent_of_top": 17.0
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "requests": 16063,
+      "gb_transferred": 133.9,
+      "networks": 6,
+      "percent_of_top": 13.9
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "requests": 2138,
+      "gb_transferred": 70.5,
+      "networks": 1,
+      "percent_of_top": 7.3
+    },
+    {
+      "code": "IL",
+      "name": "Israel",
+      "requests": 2,
+      "gb_transferred": 70.5,
+      "networks": 1,
+      "percent_of_top": 7.3
+    },
+    {
+      "code": "HK",
+      "name": "Hong Kong",
+      "requests": 3,
+      "gb_transferred": 70.4,
+      "networks": 2,
+      "percent_of_top": 7.3
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "requests": 530,
+      "gb_transferred": 59.7,
+      "networks": 16,
+      "percent_of_top": 6.2
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "requests": 625,
+      "gb_transferred": 39.9,
+      "networks": 1,
+      "percent_of_top": 4.2
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "requests": 648,
+      "gb_transferred": 28.0,
+      "networks": 6,
+      "percent_of_top": 2.9
+    },
+    {
+      "code": "PL",
+      "name": "Poland",
+      "requests": 912,
+      "gb_transferred": 18.8,
+      "networks": 2,
+      "percent_of_top": 2.0
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "requests": 13,
+      "gb_transferred": 14.5,
+      "networks": 1,
+      "percent_of_top": 1.5
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "requests": 705,
+      "gb_transferred": 13.7,
+      "networks": 3,
+      "percent_of_top": 1.4
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "requests": 146,
+      "gb_transferred": 11.7,
+      "networks": 2,
+      "percent_of_top": 1.2
+    },
+    {
+      "code": "CZ",
+      "name": "Czechia",
+      "requests": 110,
+      "gb_transferred": 11.6,
+      "networks": 1,
+      "percent_of_top": 1.2
+    },
+    {
+      "code": "HR",
+      "name": "Croatia",
+      "requests": 887,
+      "gb_transferred": 5.9,
+      "networks": 1,
+      "percent_of_top": 0.6
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "requests": 206,
+      "gb_transferred": 3.0,
+      "networks": 2,
+      "percent_of_top": 0.3
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "requests": 2205,
+      "gb_transferred": 0.9,
+      "networks": 3,
+      "percent_of_top": 0.1
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "requests": 20,
+      "gb_transferred": 0.5,
+      "networks": 1,
+      "percent_of_top": 0.1
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "requests": 58,
+      "gb_transferred": 0.5,
+      "networks": 3,
+      "percent_of_top": 0.1
+    },
+    {
+      "code": "UZ",
+      "name": "Uzbekistan",
+      "requests": 50,
+      "gb_transferred": 0.3,
+      "networks": 1,
+      "percent_of_top": 0.0
+    },
+    {
+      "code": "TR",
+      "name": "T\u00fcrkiye",
+      "requests": 9,
+      "gb_transferred": 0.3,
+      "networks": 2,
+      "percent_of_top": 0.0
+    },
+    {
+      "code": "RU",
+      "name": "Russian Federation",
+      "requests": 17,
+      "gb_transferred": 0.2,
+      "networks": 4,
+      "percent_of_top": 0.0
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "requests": 51,
+      "gb_transferred": 0.1,
+      "networks": 3,
+      "percent_of_top": 0.0
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "requests": 2,
+      "gb_transferred": 0.1,
+      "networks": 2,
+      "percent_of_top": 0.0
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "requests": 68,
+      "gb_transferred": 0.1,
+      "networks": 2,
+      "percent_of_top": 0.0
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "requests": 6,
+      "gb_transferred": 0.0,
+      "networks": 1,
+      "percent_of_top": 0.0
+    },
+    {
+      "code": "SY",
+      "name": "Syria",
+      "requests": 8,
+      "gb_transferred": 0.0,
+      "networks": 1,
+      "percent_of_top": 0.0
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "requests": 72,
+      "gb_transferred": 0.0,
+      "networks": 1,
+      "percent_of_top": 0.0
+    },
+    {
+      "code": "KZ",
+      "name": "Kazakhstan",
+      "requests": 1,
+      "gb_transferred": 0.0,
+      "networks": 1,
+      "percent_of_top": 0.0
+    },
+    {
+      "code": "MA",
+      "name": "Morocco",
+      "requests": 1,
+      "gb_transferred": 0.0,
+      "networks": 1,
+      "percent_of_top": 0.0
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "requests": 1,
+      "gb_transferred": 0.0,
+      "networks": 1,
+      "percent_of_top": 0.0
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "requests": 1,
+      "gb_transferred": 0.0,
+      "networks": 1,
+      "percent_of_top": 0.0
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "requests": 3,
+      "gb_transferred": 0.0,
+      "networks": 1,
+      "percent_of_top": 0.0
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
+      "requests": 9,
+      "gb_transferred": 0.0,
+      "networks": 2,
+      "percent_of_top": 0.0
+    },
+    {
+      "code": "EC",
+      "name": "Ecuador",
+      "requests": 1,
+      "gb_transferred": 0.0,
+      "networks": 1,
+      "percent_of_top": 0.0
+    }
+  ],
+  "other_locations": [
+    {
+      "code": "cloud-proxy",
+      "name": "Cloud, VPN or proxy",
+      "requests": 11204,
+      "gb_transferred": 220.2,
+      "networks": 53
+    },
+    {
+      "code": "within-aws",
+      "name": "Within AWS",
+      "requests": 2,
+      "gb_transferred": 0.0,
+      "networks": 2
+    }
+  ],
+  "attribution": [
+    {
+      "name": "IP Geolocation by DB-IP",
+      "url": "https://db-ip.com"
+    }
+  ]
+}

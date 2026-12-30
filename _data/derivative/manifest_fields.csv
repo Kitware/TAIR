@@ -1,0 +1,13 @@
+Field,Data type,Description
+dataset_id,String,Unique identifier of the TAIR derivative products dataset.
+release_version,String,Version identifier for the dataset release.
+product_type,Enum,"FLUORO, CTA_MRA_SEG, or SYN_3D."
+patient_id,String / null,Pseudonymous patient identifier for clinical-derived products; null for independent synthetic models.
+source_id,String / null,"Identifier of the originating imaging study, source model, or generation process."
+file_id,String,Unique identifier assigned to each released file.
+file_format,String,"Format of the file, such as DICOM, NIfTI, VTP, or JSON."
+software_name,String,Software used during generation or processing.
+software_version,String,Version of the generation or processing software.
+creation_date,String,File or product creation date in ISO 8601 format.
+file_size_bytes,Integer,File size in bytes.
+checksum_sha256,String,SHA-256 checksum used to verify file integrity.

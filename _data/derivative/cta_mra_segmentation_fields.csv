@@ -1,0 +1,17 @@
+Group,Field,Type,Units/values,Description
+Case level,case_id,String,ID,Unique case (study) identifier.
+Case level,source_modality,Enum,"CTA, MRA",Source modality.
+Case level,image_file,String,NIfTI,Source image filename.
+Case level,segmentation_file,String,NRRD (`.seg.nrrd`),Segmentation labelmap filename.
+Case level,centerline_file,String[X],"X number of VTK PolyData(s) (`.vtp`), X=1..3","Vessel centerline filename, relative to the case folder."
+Case level,mesh_file,String,VTK PolyData (`.vtp`),"Vessel surface mesh filename, relative to the case folder."
+Case level,image_dimensions,Integer[3],Voxels,Volume dimensions of the source image.
+Case level,voxel_spacing,Float[3],mm,Physical voxel spacing of the source image.
+Case level,segmentation_volume,Float,mm³,Volume enclosed by the vessel surface mesh.
+Case level,surface_area,Float,mm²,Surface area of the vessel surface mesh.
+Case level,structures,Array[Object],—,One entry per labeled vessel structure (fields below).
+Structure level (each entry of `structures`),label_id,Integer,Index,Numeric structure label in the mesh.
+Structure level (each entry of `structures`),anatomical_label,String,Vocabulary,"Name of segmented structure (e.g., BA, R-ICA, L-M1)."
+Structure level (each entry of `structures`),segmentation_label_value,Integer,Index,Value of the structure in the segmentation labelmap.
+Structure level (each entry of `structures`),segmentation_volume,Float,mm³,Mesh-enclosed volume assigned to the structure.
+Structure level (each entry of `structures`),surface_area,Float,mm²,Mesh surface area of the structure.

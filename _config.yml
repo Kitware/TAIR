@@ -3,6 +3,10 @@ description: Toolkit for Autonomous Interventions and Robotics.
 url: "https://tair.kitware.com"
 baseurl: ""
 
+# Serve the tutorial notebook as a download
+include:
+  - _notebooks
+
 exclude:
   - node_modules
   - package.json
@@ -11,7 +15,6 @@ exclude:
   - Gemfile.lock
   - README.md
   - netlify.toml
-  - _notebooks
 
 defaults:
   - scope:

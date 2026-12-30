@@ -1,0 +1,9 @@
+Group,Data element,Type/format,Description
+Annotation labels,Automated device,Red mask,Automated model prediction of the device (catheter) in native fluoroscopy and roadmap frames.
+Annotation labels,Automated vessel,Green mask,Automated model prediction of vessels in roadmap and DSA frames (arteries only on DSA).
+Annotation labels,Manually reviewed device,Yellow mask,Manually reviewed device segmentation in native fluoroscopy and roadmap frames.
+Annotation labels,Manually reviewed vessel,Blue mask,Manually reviewed vessel segmentation in roadmap and DSA frames (arteries only on DSA).
+Contrast injection metadata,`contrast_injections.json`,JSON file,Contains entries describing the timing and type of contrast injections.
+Contrast injection metadata,`video_timestamp`,m:ss.ss,Elapsed time from the start of the video at which the contrast injection occurs.
+Contrast injection metadata,`ocr_relative_time`,h:mm:ss,"On-screen procedure clock time corresponding to the contrast injection, when readable."
+Contrast injection metadata,`type`,Categorical,"Injection classification: `pre_dsa` or `pre_roadmap`, indicating whether the injection precedes a DSA run or roadmap acquisition."

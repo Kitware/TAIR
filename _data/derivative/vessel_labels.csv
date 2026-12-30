@@ -1,0 +1,17 @@
+Group,label_id,anatomical_label,Vessel,Laterality,Cases
+Core vessels,4,R-ICA,Internal carotid artery,Right,100
+Core vessels,6,L-ICA,Internal carotid artery,Left,100
+Core vessels,11,R-A1A2,"Anterior cerebral artery, A1 segment",Right,100
+Core vessels,12,L-A1A2,"Anterior cerebral artery, A1 segment",Left,100
+Core vessels,5,R-M1,"Middle cerebral artery, M1 segment",Right,100
+Core vessels,7,L-M1,"Middle cerebral artery, M1 segment",Left,100
+Core vessels,17,R-M2,"Middle cerebral artery, M2 segment",Right,100
+Core vessels,19,L-M2,"Middle cerebral artery, M2 segment",Left,100
+Core vessels,2,R-P1P2,"Posterior cerebral artery, P1 segment",Right,100
+Core vessels,3,L-P1P2,"Posterior cerebral artery, P1 segment",Left,99
+Core vessels,23,R-VA,Vertebral artery,Right,100
+Core vessels,24,L-VA,Vertebral artery,Left,100
+Core vessels,1,BA,Basilar artery,Midline,100
+Communicating arteries (if present),10,Acom,Anterior communicating artery,Midline,82
+Communicating arteries (if present),8,R-Pcom,Posterior communicating artery,Right,52
+Communicating arteries (if present),9,L-Pcom,Posterior communicating artery,Left,40

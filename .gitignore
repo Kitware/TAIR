@@ -4,6 +4,9 @@ _site/
 .jekyll-cache/
 .jekyll-metadata
 
+# Tailwind outputs
+assets/css/site.css
+
 # Ruby/Bundler
 .bundle/
 
